@@ -31,3 +31,44 @@
     order: unset;
   }
 }
+
+.columns.not-found > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.columns.not-found > div > div,
+.columns.not-found > div > .columns-img-col {
+  order: 0;
+}
+
+.columns.not-found > div > div:first-child {
+  padding-top: 2rem;
+}
+
+.columns.not-found > div > div:last-child {
+  order: 1;
+}
+
+.columns.not-found > div > div img {
+  width: 100%;
+  height: auto;
+}
+
+@media (width >= 768px) {
+  .columns.not-found > div {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 28px;
+  }
+
+  .columns.not-found > div > div {
+    flex: 0 0 calc(50% - 14px);
+    min-width: 0;
+    order: 0;
+  }
+
+  .columns.not-found > div > div:first-child {
+    padding-top: 8rem;
+  }
+}

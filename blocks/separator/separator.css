@@ -1,0 +1,25 @@
+.separator {
+  margin: 4rem 0;
+}
+
+.separator.small {
+  margin: 1em 0;
+}
+
+.separator.medium {
+  margin: 2em 0;
+}
+
+.separator.large {
+  margin: 4rem 0;
+}
+
+.separator .separator-rule {
+  border: 0;
+  border-top: 1px solid var(--brand-third);
+  margin: 0;
+}
+
+.separator.hidden .separator-rule {
+  border: 0;
+}
