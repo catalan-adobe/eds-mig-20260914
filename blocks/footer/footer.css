@@ -1,20 +1,157 @@
+/* WKND Footer */
+
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  background-color: var(--brand-secondary);
+  color: #f7f7f7;
+  margin-top: 3rem;
+  padding: 1rem 0 1.5rem;
 }
 
-footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+footer .footer .wknd-footer-container {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
 }
 
-footer .footer p {
+footer .footer .wknd-footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+/* Col 1: Logo (2/12 desktop, 4/12 tablet & phone) */
+footer .footer .wknd-footer-logo {
+  width: 16.6667%;
+  padding: 0 var(--gutter);
+}
+
+footer .footer .wknd-footer-logo img {
+  max-width: 8rem;
+  width: 100%;
+  height: auto;
+  margin: 7px 0;
+  display: block;
+}
+
+
+/* Col 2: Footer Nav (6/12 desktop, 8/12 tablet & phone) */
+footer .footer .wknd-footer-nav {
+  width: 50%;
+  padding: 0 var(--gutter);
+}
+
+footer .footer .wknd-footer-nav nav {
+  padding-top: 15px;
+}
+
+footer .footer .wknd-footer-nav-list {
+  list-style: none;
   margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
 }
 
-@media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+footer .footer .wknd-footer-nav-list li a:any-link {
+  display: inline-block;
+  padding: 15px 17px;
+  color: var(--text-color-inverse);
+  font-size: var(--font-size-small);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+footer .footer .wknd-footer-nav-list li a:hover,
+footer .footer .wknd-footer-nav-list li a:focus,
+footer .footer .wknd-footer-nav-list li.active a:any-link {
+  color: #f7f7f7;
+  text-decoration: underline;
+}
+
+/* Col 3: Follow Us (2/12 desktop, 12/12 tablet & phone) */
+footer .footer .wknd-footer-follow {
+  width: 16.6667%;
+  padding: 0 var(--gutter);
+  text-align: right;
+}
+
+footer .footer .wknd-footer-follow h4 {
+  color: var(--text-color-inverse);
+  font-family: var(--body-font-family);
+  font-size: var(--heading-font-size-m);
+  font-weight: 600;
+  text-transform: uppercase;
+  margin: 1.33em 0;
+}
+
+/* Col 4: Social buttons (2/12 desktop, 12/12 tablet & phone) */
+footer .footer .wknd-footer-social {
+  width: 16.6667%;
+  padding: 0 var(--gutter);
+  display: flex;
+}
+
+footer .footer .wknd-social-btn:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--button-size);
+  height: var(--button-size);
+  background-color: var(--brand-third);
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+footer .footer .wknd-icon-facebook::before { content: '\e902'; }
+footer .footer .wknd-icon-twitter::before { content: '\e901'; }
+footer .footer .wknd-icon-instagram::before { content: '\e903'; }
+
+@media (width <= 1024px) {
+  footer .footer .wknd-footer-logo {
+    width: 33.3333%;
+  }
+
+  footer .footer .wknd-footer-nav {
+    width: 66.6667%;
+  }
+
+  footer .footer .wknd-footer-nav nav {
+    padding-top: 10px;
+  }
+
+  footer .footer .wknd-footer-nav-list {
+    flex-direction: column;
+  }
+
+  footer .footer .wknd-footer-nav-list li {
+    margin-bottom: 1rem;
+  }
+
+  footer .footer .wknd-footer-nav-list li a:any-link {
+    padding: 0 17px;
+  }
+
+  footer .footer .wknd-footer-follow {
+    width: 100%;
+    text-align: left;
+  }
+
+  footer .footer .wknd-footer-social {
+    width: 100%;
   }
 }
+
+/* Legal & Copyright row */
+footer .footer .wknd-footer-legal {
+  margin-top: 2rem;
+  padding: 0 var(--gutter);
+}
+
+footer .footer .wknd-footer-legal p {
+  color: #f7f7f7;
+  font-size: var(--font-size-xsmall);
+  line-height: 1.25;
+  margin: 0 0 13.5px;
+  text-align: justify;
+}
+

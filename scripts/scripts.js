@@ -10,11 +10,12 @@ import {
   loadSections,
   loadCSS,
   buildBlock,
+  getMetadata,
 } from './aem.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
   const innerTT = window.trustedTypes.createPolicy('tt-inner', {
-    createHTML: (s) => s, // avoid stack overflow
+    createHTML: (s) => s,
   });
 
   window.trustedTypes.createPolicy('default', {
@@ -37,22 +38,15 @@ if (window.trustedTypes && window.trustedTypes.createPolicy) {
   });
 }
 
-/**
- * load fonts.css and set a session storage flag
- */
 async function loadFonts() {
   await loadCSS(`${window.hlx.codeBasePath}/styles/fonts.css`);
   try {
     if (!window.location.hostname.includes('localhost')) sessionStorage.setItem('fonts-loaded', 'true');
   } catch (e) {
-    // do nothing
+    // ignore storage errors
   }
 }
 
-/**
- * Turns `/widgets/...` links into widget blocks.
- * @param {Element} main The container element
- */
 function buildWidgetAutoBlocks(main) {
   const widgetLinks = [...main.querySelectorAll('a[href*="/widgets/"]')];
   widgetLinks.forEach((link) => {
@@ -73,13 +67,8 @@ function buildWidgetAutoBlocks(main) {
   });
 }
 
-/**
- * Builds all synthetic blocks in a container element.
- * @param {Element} main The container element
- */
 function buildAutoBlocks(main) {
   try {
-    // auto load `*/fragments/*` references
     const fragments = [...main.querySelectorAll('a[href*="/fragments/"]')].filter((f) => !f.closest('.fragment'));
     if (fragments.length > 0) {
       // eslint-disable-next-line import/no-cycle
@@ -104,31 +93,86 @@ function buildAutoBlocks(main) {
 }
 
 /**
- * Decorates formatted links to style them as buttons.
- * @param {HTMLElement} main The main container element
+ * Decorates WKND typography conventions preserved through DA inline markers.
+ * @param {Element} root Container element
  */
+export function decorateWkndTypography(root) {
+  root.querySelectorAll('h1 > u, h2 > u, h3 > u, h4 > u').forEach((u) => {
+    const heading = u.parentElement;
+    if (heading.childNodes.length === 1) {
+      heading.classList.add('title-underline');
+      u.replaceWith(...u.childNodes);
+    }
+  });
+
+  root.querySelectorAll('p > sub').forEach((sub) => {
+    const p = sub.parentElement;
+    if (p.childNodes.length === 1) {
+      p.classList.add('text-small');
+      sub.replaceWith(...sub.childNodes);
+    }
+  });
+
+  root.querySelectorAll('p > sup').forEach((sup) => {
+    const p = sup.parentElement;
+    if (p.childNodes.length === 1) {
+      p.classList.add('text-xsmall');
+      sup.replaceWith(...sup.childNodes);
+    }
+  });
+
+  root.querySelectorAll('p > em > code').forEach((code) => {
+    const em = code.parentElement;
+    const p = em.parentElement;
+    if (em.childNodes.length === 1 && p.childNodes.length === 1) {
+      p.classList.add('image-caption-wrapper');
+      const span = document.createElement('span');
+      span.className = 'image-caption';
+      span.textContent = code.textContent;
+      p.replaceChildren(span);
+    }
+  });
+}
+
+function wrapTwoColumnSections(main) {
+  const pairs = [
+    ['article-main', 'article-sidebar', 'wknd-article-layout'],
+    ['faq-main', 'faq-sidebar', 'wknd-faq-layout'],
+    ['adventure-sidebar', 'adventure-tabs-col', 'wknd-adventure-layout'],
+  ];
+  pairs.forEach(([leftCls, rightCls, wrapperCls]) => {
+    const left = main.querySelector(`:scope > .section.${leftCls}`);
+    const right = main.querySelector(`:scope > .section.${rightCls}`);
+    if (left && right) {
+      const wrapper = document.createElement('div');
+      wrapper.className = `wknd-two-col-layout ${wrapperCls}`;
+      left.before(wrapper);
+      wrapper.append(left, right);
+    }
+  });
+}
+
 function decorateButtons(main) {
-  main.querySelectorAll('p a[href]').forEach((a) => {
-    a.title = a.title || a.textContent;
+  main.querySelectorAll('.default-content-wrapper p a[href]').forEach((a) => {
+    a.title = a.title || a.textContent.trim();
     const p = a.closest('p');
     const text = a.textContent.trim();
 
-    // quick structural checks
     if (a.querySelector('img') || p.textContent.trim() !== text) return;
 
-    // skip URL display links
     try {
       if (new URL(a.href).href === new URL(text, window.location).href) return;
-    } catch { /* continue */ }
+    } catch {
+      // ignore invalid URL
+    }
 
-    // require authored formatting for buttonization
     const strong = a.closest('strong');
     const em = a.closest('em');
     if (!strong && !em) return;
 
     p.className = 'button-wrapper';
     a.className = 'button';
-    if (strong && em) { // high-impact call-to-action
+    if (strong && em) {
       a.classList.add('accent');
       const outer = strong.contains(em) ? strong : em;
       outer.replaceWith(a);
@@ -142,47 +186,52 @@ function decorateButtons(main) {
   });
 }
 
-/**
- * Decorates the main element.
- * @param {Element} main The main element
- */
-// eslint-disable-next-line import/prefer-default-export
+function initScrollStickyHeader() {
+  const updateScrolly = () => {
+    if (window.scrollY > 15) {
+      document.body.classList.add('scrolly');
+    } else {
+      document.body.classList.remove('scrolly');
+    }
+  };
+  updateScrolly();
+  document.addEventListener('scroll', updateScrolly, { capture: false, passive: true });
+}
+
 export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  decorateWkndTypography(main);
   decorateBlocks(main);
   decorateButtons(main);
+  wrapTwoColumnSections(main);
 }
 
-/**
- * Loads everything needed to get to LCP.
- * @param {Element} doc The container element
- */
 async function loadEager(doc) {
-  document.documentElement.lang = 'en';
+  const langMeta = getMetadata('lang');
+  document.documentElement.lang = langMeta || 'en-US';
+  document.body.classList.add('anonymous');
   decorateTemplateAndTheme();
+  initScrollStickyHeader();
+
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
     document.body.classList.add('appear');
-    await loadSection(main.querySelector('.section'), waitForFirstImage);
+    const firstSection = main.querySelector('.section');
+    if (firstSection) {
+      await loadSection(firstSection, waitForFirstImage);
+    }
   }
 
   try {
-    /* if desktop (proxy for fast connection) or fonts already loaded, load fonts.css */
-    if (window.innerWidth >= 900 || sessionStorage.getItem('fonts-loaded')) {
-      loadFonts();
-    }
+    loadFonts();
   } catch (e) {
-    // do nothing
+    // ignore
   }
 }
 
-/**
- * Loads everything that doesn't need to be delayed.
- * @param {Element} doc The container element
- */
 async function loadLazy(doc) {
   loadHeader(doc.querySelector('body > header'));
 
@@ -199,13 +248,8 @@ async function loadLazy(doc) {
   loadFonts();
 }
 
-/**
- * Loads everything that happens a lot later,
- * without impacting the user experience.
- */
 function loadDelayed() {
   import('./consent-check.js');
-  // load anything that can be postponed to the latest here
 }
 
 async function loadPage() {
