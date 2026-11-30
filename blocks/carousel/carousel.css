@@ -38,26 +38,42 @@
   display: block;
 }
 
-.carousel .carousel-slide-image img {
+.carousel.mini .carousel-slide-image img {
   width: 100%;
   height: 400px;
-  margin: 0;
+  min-height: 400px;
+  margin: 7px 0;
   object-fit: cover;
   object-position: center;
 }
 
 /* hero slide layout (mirrors teaser hero) */
 .carousel.hero {
-  margin-bottom: 4em;
+  margin-bottom: 2rem;
+}
+
+.carousel.hero .carousel-slide-image {
+  max-height: 400px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.carousel.hero .carousel-slide-image img {
+  width: 100%;
+  height: auto;
+  max-height: 400px;
+  margin: 0;
+  object-fit: cover;
+  object-position: center;
 }
 
 .carousel.hero .carousel-slide-content {
-  padding: 14px 28px 24px;
+  padding: 0 14px;
   background-color: var(--background-color);
 }
 
 .carousel.hero .carousel-slide-title {
-  margin: 0.25em 0;
+  margin: 0.5em 0 0;
   font-family: var(--heading-font-family);
   font-size: var(--heading-font-size-xl);
   line-height: 1.5;
@@ -65,7 +81,7 @@
 }
 
 .carousel.hero .carousel-slide-description {
-  margin: 0 0 14px;
+  margin: 0;
   font-size: var(--font-size-medium);
   line-height: 1.75;
   text-align: left;
@@ -92,17 +108,24 @@
 }
 
 @media (width >= 1165px) {
+  .carousel.hero .carousel-slide-image {
+    height: 640px;
+    max-height: 640px;
+  }
+
   .carousel.hero .carousel-slide-image img {
     height: 640px;
+    max-height: 640px;
   }
 
   .carousel.hero .carousel-slide-content {
+    box-sizing: content-box;
     position: relative;
     z-index: 1;
-    width: calc(var(--content-max-width) - 2 * var(--gutter));
+    width: 1136px;
     min-height: 180px;
     margin: -180px auto 0;
-    padding: 14px 28px 20px;
+    padding: 0 28px;
   }
 }
 

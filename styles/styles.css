@@ -207,6 +207,7 @@ p {
 
 p.text-small {
   font-size: var(--font-size-small);
+  line-height: 2.5;
 }
 
 p.text-xsmall {
@@ -356,13 +357,13 @@ main > .section {
 main > .section.fixed {
   max-width: var(--content-max-width);
   margin: 0 auto;
-  padding: 0 var(--gutter);
+  padding: 0;
 }
 
 @media (width <= 1024px) {
   main > .section.fixed {
     max-width: 100%;
-    padding: 0 var(--gutter);
+    padding: 0;
   }
 }
 
@@ -370,12 +371,6 @@ main > .section.fixed > div {
   max-width: 100%;
   margin: 0;
   padding: 0 var(--gutter);
-}
-
-@media (width <= 1024px) {
-  main > .section.fixed > div {
-    padding: 0;
-  }
 }
 
 main > .section.full-bleed {
@@ -394,7 +389,7 @@ main > .section.full-bleed > div {
 .wknd-two-col-layout {
   max-width: var(--content-max-width);
   margin: 0 auto;
-  padding: 0 var(--gutter);
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
 }
@@ -463,7 +458,7 @@ main > .section.full-bleed > div {
   .wknd-adventure-layout > .section.adventure-tabs-col {
     width: 100%;
     margin-left: 0;
-    padding: 0;
+    padding: 0 var(--gutter);
   }
 
   /* FAQ image is 8/12 (66.67%) on tablet & phone, intro text is 8/12 on tablet and 12/12 on phone */

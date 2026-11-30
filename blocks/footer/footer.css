@@ -10,7 +10,12 @@ footer {
 footer .footer .wknd-footer-container {
   max-width: var(--content-max-width);
   margin: 0 auto;
-  padding: 0 var(--gutter);
+  padding: 0;
+}
+
+footer .footer .wknd-footer-legal a:any-link {
+  color: #f7f7f7;
+  text-decoration: underline;
 }
 
 footer .footer .wknd-footer-grid {

@@ -77,11 +77,11 @@
 }
 
 .adventure-tabs .adventure-tabs-title {
-  margin: 0.5rem 0 0.25rem;
+  margin: 0;
   font-family: var(--body-font-family);
   font-size: var(--font-size-medium);
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.5;
   text-transform: uppercase;
   color: var(--text-color);
 }
@@ -90,7 +90,7 @@
   display: block;
   width: 260px;
   max-width: 100%;
-  margin: 0;
+  margin: 1rem 0 0;
   overflow: hidden;
   font-size: var(--font-size-small);
   line-height: 1.5;

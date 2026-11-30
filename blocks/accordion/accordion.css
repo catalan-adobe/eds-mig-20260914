@@ -10,7 +10,7 @@
   justify-content: space-between;
   width: 100%;
   margin: 0;
-  padding: 1rem 0;
+  padding: 1em;
   border: 0;
   border-bottom: 2px solid var(--brand-third);
   background: transparent;
@@ -34,6 +34,7 @@
 }
 
 .accordion .accordion-title {
+  padding-left: 0.5em;
   font-size: var(--heading-font-size-m);
   font-weight: 600;
   text-transform: uppercase;
@@ -56,7 +57,7 @@
 }
 
 .accordion .accordion-panel {
-  padding: 1rem 0;
+  padding: 0.5em 0 0.5em 0.5em;
   font-size: var(--font-size-small);
   animation: fade-in 0.5s both;
 }

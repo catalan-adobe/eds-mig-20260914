@@ -9,7 +9,6 @@ import {
   loadSection,
   loadSections,
   loadCSS,
-  buildBlock,
   getMetadata,
 } from './aem.js';
 
@@ -47,26 +46,6 @@ async function loadFonts() {
   }
 }
 
-function buildWidgetAutoBlocks(main) {
-  const widgetLinks = [...main.querySelectorAll('a[href*="/widgets/"]')];
-  widgetLinks.forEach((link) => {
-    if (link.closest('.widget')) return;
-    const newLink = link.cloneNode(true);
-    const widgetBlock = buildBlock('widget', { elems: [newLink] });
-    const p = link.closest('p');
-    if (
-      p
-      && p.querySelectorAll('a').length === 1
-      && p.querySelector('a') === link
-      && p.textContent.trim() === link.textContent.trim()
-    ) {
-      p.replaceWith(widgetBlock);
-    } else {
-      link.replaceWith(widgetBlock);
-    }
-  });
-}
-
 function buildAutoBlocks(main) {
   try {
     const fragments = [...main.querySelectorAll('a[href*="/fragments/"]')].filter((f) => !f.closest('.fragment'));
@@ -85,7 +64,6 @@ function buildAutoBlocks(main) {
         });
       });
     }
-    buildWidgetAutoBlocks(main);
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);
@@ -188,14 +166,15 @@ function decorateButtons(main) {
 
 function initScrollStickyHeader() {
   const updateScrolly = () => {
-    if (window.scrollY > 15) {
+    const y = window.scrollY || document.documentElement.scrollTop || 0;
+    if (y > 15) {
       document.body.classList.add('scrolly');
     } else {
       document.body.classList.remove('scrolly');
     }
   };
   updateScrolly();
-  document.addEventListener('scroll', updateScrolly, { capture: false, passive: true });
+  window.addEventListener('scroll', updateScrolly, { capture: false, passive: true });
 }
 
 export function decorateMain(main) {

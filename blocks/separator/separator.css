@@ -1,17 +1,17 @@
 .separator {
-  margin: 4rem 0;
+  padding: 4rem 0;
 }
 
 .separator.small {
-  margin: 1em 0;
+  padding: 1em 0;
 }
 
 .separator.medium {
-  margin: 2em 0;
+  padding: 2em 0;
 }
 
 .separator.large {
-  margin: 4rem 0;
+  padding: 4rem 0;
 }
 
 .separator .separator-rule {
