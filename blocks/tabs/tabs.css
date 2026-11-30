@@ -1,0 +1,78 @@
+.tabs .tabs-list {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0 0 1rem;
+  padding-left: 0;
+}
+
+.tabs .tabs-tab {
+  min-width: var(--button-size);
+  max-height: var(--button-size);
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid transparent;
+  font-size: var(--font-size-small);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.tabs .tabs-tab:focus {
+  outline: none;
+}
+
+.tabs .tabs-tab:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: -2px;
+}
+
+.tabs .tabs-tab.active {
+  border: none;
+  background-color: var(--brand-secondary);
+  color: #fff;
+}
+
+.tabs .tabs-panel {
+  display: none;
+}
+
+.tabs .tabs-panel.active {
+  display: block;
+}
+
+.tabs .tabs-panel p {
+  margin: 0;
+  font-size: var(--font-size-medium);
+  line-height: 2.5;
+  text-align: justify;
+}
+
+.tabs .tabs-panel p:has(> img, > picture) {
+  line-height: 0;
+}
+
+.tabs .tabs-panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: var(--gutter) 0;
+}
+
+.tabs .tabs-panel ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.tabs .tabs-panel li {
+  padding-left: 12px;
+  line-height: 2;
+}
+
+.tabs .tabs-panel li::before {
+  content: '\ea1c';
+  position: relative;
+  top: -0.25em;
+  left: -0.75em;
+  font-family: var(--icon-font-family);
+  font-size: 0.55em;
+}

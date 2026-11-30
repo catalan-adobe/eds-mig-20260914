@@ -1,0 +1,112 @@
+.adventure-tabs .adventure-tabs-list {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0 0 1rem;
+  padding-left: 0;
+}
+
+.adventure-tabs .adventure-tabs-tab {
+  min-width: var(--button-size);
+  max-height: var(--button-size);
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid transparent;
+  font-size: var(--font-size-small);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.adventure-tabs .adventure-tabs-tab:focus {
+  outline: none;
+}
+
+.adventure-tabs .adventure-tabs-tab:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: -2px;
+}
+
+.adventure-tabs .adventure-tabs-tab.active {
+  border: none;
+  background-color: var(--brand-secondary);
+  color: #fff;
+}
+
+.adventure-tabs .adventure-tabs-panel {
+  display: none;
+}
+
+.adventure-tabs .adventure-tabs-panel.active {
+  display: block;
+}
+
+.adventure-tabs .adventure-tabs-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: normal;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.adventure-tabs .adventure-tabs-item {
+  flex-basis: 260px;
+  margin: 0 0 2rem;
+  padding-right: 14px;
+}
+
+.adventure-tabs .adventure-tabs-item a:any-link {
+  display: block;
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.adventure-tabs .adventure-tabs-image {
+  display: block;
+}
+
+.adventure-tabs .adventure-tabs-image img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  margin: 0;
+  overflow: hidden;
+  object-fit: cover;
+  object-position: center;
+}
+
+.adventure-tabs .adventure-tabs-title {
+  margin: 0.5rem 0 0.25rem;
+  font-family: var(--body-font-family);
+  font-size: var(--font-size-medium);
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--text-color);
+}
+
+.adventure-tabs .adventure-tabs-description {
+  display: block;
+  width: 260px;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--font-size-small);
+  line-height: 1.5;
+  text-align: left;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--muted-color);
+}
+
+@media (width <= 767px) {
+  .adventure-tabs .adventure-tabs-items {
+    justify-content: space-between;
+  }
+
+  .adventure-tabs .adventure-tabs-item {
+    padding-right: 0;
+  }
+}

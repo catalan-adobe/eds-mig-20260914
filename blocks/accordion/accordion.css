@@ -1,0 +1,87 @@
+.accordion .accordion-header {
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: inherit;
+}
+
+.accordion .accordion-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+  padding: 1rem 0;
+  border: 0;
+  border-bottom: 2px solid var(--brand-third);
+  background: transparent;
+  font-family: var(--body-font-family);
+  text-align: left;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.accordion .accordion-trigger:focus {
+  outline: none;
+}
+
+.accordion .accordion-trigger:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: -2px;
+}
+
+.accordion .accordion-trigger[aria-expanded='true'] {
+  border-bottom-color: transparent;
+}
+
+.accordion .accordion-title {
+  font-size: var(--heading-font-size-m);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.accordion .accordion-icon {
+  flex: none;
+  padding-left: 0.5em;
+  font-family: var(--icon-font-family);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.accordion .accordion-icon::before {
+  content: '\e911';
+}
+
+.accordion .accordion-trigger[aria-expanded='true'] .accordion-icon::before {
+  content: '\e910';
+}
+
+.accordion .accordion-panel {
+  padding: 1rem 0;
+  font-size: var(--font-size-small);
+  animation: fade-in 0.5s both;
+}
+
+.accordion .accordion-panel[hidden] {
+  display: none;
+}
+
+.accordion .accordion-panel p {
+  margin: 0 0 1rem;
+  font-size: var(--font-size-small);
+  line-height: 1.75;
+  text-align: justify;
+}
+
+.accordion .accordion-panel p:last-child {
+  margin-bottom: 0;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
