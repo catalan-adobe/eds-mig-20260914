@@ -1,0 +1,53 @@
+.breadcrumb.fixed {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.breadcrumb ol {
+  list-style: none;
+  margin: 0;
+  padding: 12px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.breadcrumb li {
+  font-size: 14px;
+  text-transform: uppercase;
+  padding: 10px 5px;
+  color: var(--text-color);
+}
+
+.breadcrumb li:first-child {
+  padding-left: 0;
+}
+
+.breadcrumb li + li::before {
+  content: '\ea1c';
+  font-family: var(--icon-font-family);
+  color: var(--brand-primary);
+  font-size: 1em;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  padding-right: 8px;
+  text-transform: none;
+}
+
+.breadcrumb a:any-link {
+  font-weight: 600;
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+@media (width <= 767px) {
+  .breadcrumb li {
+    font-size: 12px;
+  }
+}

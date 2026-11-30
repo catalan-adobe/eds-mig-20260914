@@ -1,0 +1,45 @@
+.quote {
+  background-color: var(--brand-third);
+  margin: 1em 0;
+  padding: 1em;
+}
+
+.quote blockquote {
+  border: 0;
+  font-family: var(--heading-font-family);
+  font-size: 36px;
+  line-height: 1.5;
+  color: var(--text-color);
+  margin: 0 0 0.5em;
+  padding: 14px;
+}
+
+.quote blockquote p {
+  font-family: var(--heading-font-family);
+  font-size: 36px;
+  line-height: 1.5;
+  text-align: left;
+  margin: 0;
+}
+
+.quote blockquote::after {
+  content: '';
+  display: block;
+  width: 80px;
+  border-bottom: 2px solid var(--brand-primary);
+  position: relative;
+  top: 0.25em;
+  padding-top: 8px;
+}
+
+.quote .quote-attribution {
+  font-family: var(--body-font-family);
+  font-size: 18px;
+  padding: 0 14px;
+  margin: 0;
+  text-decoration: none;
+}
+
+.quote .quote-attribution u {
+  text-decoration: none;
+}
