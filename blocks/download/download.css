@@ -1,0 +1,66 @@
+.download {
+  line-height: 1;
+}
+
+.download .download-title-heading {
+  margin: 0.5em 0 0;
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.download .download-title-heading a::after {
+  content: none;
+}
+
+.download .download-description,
+.download .download-description p {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.download .download-description p {
+  margin: 0.5em 0;
+  text-transform: uppercase;
+}
+
+.download .download-properties {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0.5em 0 1em;
+  padding: 0;
+  list-style: none;
+}
+
+.download .download-property {
+  margin-right: 1em;
+  color: var(--muted-color);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.download .download-action:any-link {
+  display: inline-flex;
+  align-items: center;
+  height: var(--button-size);
+  padding: 0 1.5rem;
+  background-color: var(--brand-secondary);
+  color: var(--text-color-inverse);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.download .download-action-text::before {
+  content: '\e907';
+  margin-right: 0.5em;
+  font-family: var(--icon-font-family);
+  font-size: 1.1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: none;
+}
