@@ -288,11 +288,11 @@ function buildAutoBlocks(main) {
 }
 
 /**
- * Applies `.section-metadata` blocks if present (local HTML fallback) and pairs
- * `.section.two-column-article` with an adjacent `.section.article-sidebar`.
+ * Applies `.section-metadata` blocks if present (local HTML fallback) and removes
+ * page-level `.metadata` blocks BEFORE `decorateBlocks` runs.
  * @param {Element} main The main container element
  */
-function decorateSectionLayouts(main) {
+function applySectionMetadata(main) {
   main.querySelectorAll(':scope > .section').forEach((section) => {
     const metadataBlock = section.querySelector(':scope > div > .section-metadata, :scope > .section-metadata');
     if (metadataBlock) {
@@ -328,8 +328,52 @@ function decorateSectionLayouts(main) {
       }
     }
   });
+}
 
-  // Pair `.section.two-column-article` with an immediately following `.section.article-sidebar`
+/**
+ * Ensures the Adventures hub page renders its top-level `<h1>Adventures</h1>` heading
+ * above the full-bleed hero and demotes `Current Adventures` to `<h2>` matching REF.
+ * @param {Element} main The main container element
+ */
+function normalizeAdventuresHub(main) {
+  const firstSection = main.querySelector(':scope > .section');
+  const filterableBlock = main.querySelector('.adventure-cards.filterable');
+  if (!firstSection || !filterableBlock) return;
+
+  if (
+    firstSection.classList.contains('full-bleed')
+    && !firstSection.querySelector('h1')
+    && firstSection.querySelector('.hero')
+  ) {
+    const titleSection = document.createElement('div');
+    titleSection.className = 'section';
+    titleSection.dataset.sectionStatus = 'initialized';
+    titleSection.style.display = 'none';
+    const wrapper = document.createElement('div');
+    wrapper.className = 'default-content-wrapper';
+    const h1 = document.createElement('h1');
+    h1.id = 'adventures';
+    h1.textContent = getMetadata('og:title') || 'Adventures';
+    wrapper.append(h1);
+    titleSection.append(wrapper);
+    main.prepend(titleSection);
+  }
+
+  const currentHeading = main.querySelector('h1#current-adventures');
+  if (currentHeading) {
+    const h2 = document.createElement('h2');
+    h2.id = currentHeading.id;
+    h2.textContent = currentHeading.textContent;
+    currentHeading.replaceWith(h2);
+  }
+}
+
+/**
+ * Pairs `.section.two-column-article` with an immediately following `.section.article-sidebar`
+ * AFTER `decorateBlocks` has initialized all blocks in both sections.
+ * @param {Element} main The main container element
+ */
+function pairTwoColumnSections(main) {
   main.querySelectorAll(':scope > .section.two-column-article').forEach((articleSection) => {
     const nextSection = articleSection.nextElementSibling;
     if (nextSection && nextSection.classList.contains('article-sidebar')) {
@@ -352,6 +396,13 @@ function decorateSectionLayouts(main) {
       articleSection.append(grid);
       articleSection.classList.add('two-column-article-layout');
       nextSection.remove();
+    }
+  });
+
+  // Remove empty trailing sections produced by empty trailing `<div></div>` in DA HTML
+  main.querySelectorAll(':scope > .section').forEach((section) => {
+    if (section.children.length === 0) {
+      section.remove();
     }
   });
 }
@@ -404,9 +455,11 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
-  decorateSectionLayouts(main);
+  applySectionMetadata(main);
+  normalizeAdventuresHub(main);
   decorateBlocks(main);
   decorateButtons(main);
+  pairTwoColumnSections(main);
 }
 
 /**

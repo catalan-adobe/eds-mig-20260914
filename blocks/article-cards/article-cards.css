@@ -8,19 +8,20 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 32px 28px;
+  grid-template-columns: minmax(0, 260px);
+  gap: 32px 14px;
 }
 
 @media (width >= 768px) {
   .article-cards .article-cards-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 260px));
   }
 }
 
 @media (width >= 1025px) {
   .article-cards .article-cards-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4, 260px);
+    justify-content: start;
   }
 }
 
@@ -97,7 +98,7 @@
 }
 
 .article-cards .article-cards-description {
-  margin: 12px 0 0;
+  margin: 16px 0 0;
   color: var(--muted-color);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-s);
@@ -112,11 +113,11 @@
 /* Up Next vertical sidebar list variant (.article-cards.up-next / cmp-list--upnext) */
 .article-cards.up-next .article-cards-upnext-list {
   list-style: none;
-  margin: 0;
+  margin: 18px 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .article-cards.up-next .article-cards-upnext-item {
@@ -127,10 +128,10 @@
 .article-cards.up-next .article-cards-upnext-link:any-link {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 6px;
-  min-height: 100px;
-  padding: 12px 14px;
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 136px;
+  padding: 8px 16px;
   border-left: 5px solid var(--brand-tertiary);
   background-color: transparent;
   color: var(--text-color);
@@ -148,7 +149,7 @@
 .article-cards.up-next .article-cards-upnext-title {
   color: var(--text-color);
   font-family: var(--body-font-family);
-  font-size: var(--body-font-size-s);
+  font-size: var(--body-font-size-m);
   font-weight: 400;
   line-height: 1.4;
   text-transform: uppercase;

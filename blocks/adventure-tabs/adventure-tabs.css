@@ -80,9 +80,9 @@
 }
 
 .adventure-tabs .adventure-tabs-panel p {
-  margin: 0 0 16px;
+  margin: 0 0 13.5px;
   font-size: var(--body-font-size-m, 18px);
-  line-height: 2;
+  line-height: 2.5;
 }
 
 .adventure-tabs .adventure-tabs-panel p a:any-link:not(.button) {

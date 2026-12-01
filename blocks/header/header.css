@@ -13,6 +13,7 @@
 .header .header-utility {
   background-color: var(--brand-secondary);
   color: #f7f7f7;
+  height: var(--utility-nav-height);
   min-height: var(--utility-nav-height);
   font-size: var(--body-font-size-s);
 }
@@ -21,11 +22,12 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 20px;
+  gap: 28px;
   max-width: var(--max-content-width);
-  min-height: 28px;
+  height: var(--utility-nav-height);
+  min-height: var(--utility-nav-height);
   margin: 0 auto;
-  padding: 2px var(--gutter);
+  padding: 0 var(--gutter);
 }
 
 .header .header-auth {
@@ -35,9 +37,15 @@
   margin-right: auto;
 }
 
-@media (width >= 1201px) {
+@media (width >= 1025px) {
   .header .header-auth {
     margin-right: 0;
+  }
+
+  .header .header-lang {
+    min-width: 166px;
+    display: flex;
+    justify-content: flex-start;
   }
 }
 
@@ -250,7 +258,7 @@ header.scrolled .header .nav-wrapper {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 0;
   max-width: var(--max-content-width);
   margin: 0 auto;
   padding: 0 var(--gutter);
@@ -267,14 +275,14 @@ header.scrolled .header .nav-wrapper {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   margin: 0;
   border: 0;
   padding: 0;
   background: transparent;
   color: var(--text-color);
-  font-size: 24px;
+  font-size: 22px;
   cursor: pointer;
 }
 
@@ -292,6 +300,7 @@ header.scrolled .header .nav-wrapper {
 /* WKND Dark Logo */
 .header .nav-brand {
   flex-shrink: 0;
+  margin-left: 10px;
   margin-right: auto;
 }
 
@@ -304,10 +313,12 @@ header.scrolled .header .nav-wrapper {
   display: block;
   width: 96px;
   height: auto;
+  margin: 13px 0;
 }
 
 @media (width >= 1025px) {
   .header .nav-brand {
+    margin-left: 0;
     margin-right: 0;
   }
 
@@ -366,7 +377,7 @@ header.scrolled .header .nav-wrapper {
   text-decoration: none;
 }
 
-/* Header Search input */
+/* Header Search input (compact 48x48 icon button by default, expands on focus/open) */
 .header .nav-tools {
   flex-shrink: 0;
 }
@@ -375,60 +386,72 @@ header.scrolled .header .nav-wrapper {
   position: relative;
   display: flex;
   align-items: center;
-  width: 150px;
-  height: 40px;
-  background-color: #ebebeb8a;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-left: 0;
+  background-color: transparent;
   border: 1px solid transparent;
   transition: background-color 0.15s ease, border-color 0.15s ease, width 0.2s ease;
 }
 
-@media (width <= 475px) {
-  .header .header-search-form {
-    width: 116px;
-  }
+.header .header-search-form.is-open,
+.header .header-search-form:focus-within {
+  width: 160px;
+  height: 40px;
+  background-color: #fff;
+  border-color: var(--brand-secondary);
 }
 
 @media (width >= 1025px) {
-  .header .header-search-form {
+  .header .header-search-form.is-open,
+  .header .header-search-form:focus-within {
     width: 210px;
-    margin-left: 12px;
   }
-}
-
-.header .header-search-form:focus-within {
-  background-color: #fff;
-  border-color: var(--brand-secondary);
 }
 
 .header .header-search-submit {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 100%;
+  width: 48px;
+  height: 48px;
   border: 0;
   padding: 0;
   background: transparent;
+  color: var(--text-color);
+  font-size: 20px;
   cursor: pointer;
   flex-shrink: 0;
 }
 
-.header .header-search-submit img {
-  width: 16px;
-  height: 16px;
-  display: block;
+.header .header-search-form.is-open .header-search-submit,
+.header .header-search-form:focus-within .header-search-submit {
+  width: 36px;
+  height: 100%;
+  font-size: 16px;
 }
 
 .header .header-search-input {
-  width: 100%;
+  width: 0;
   height: 100%;
   border: 0;
-  padding: 0 10px 0 0;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
   background: transparent;
   color: var(--text-color);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-xs);
   outline: none;
+}
+
+.header .header-search-form.is-open .header-search-input,
+.header .header-search-form:focus-within .header-search-input {
+  width: 100%;
+  padding: 0 10px 0 0;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .header .header-search-input::placeholder {

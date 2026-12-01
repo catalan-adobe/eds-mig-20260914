@@ -147,8 +147,8 @@
 
 /* Compact horizontal author byline variant (.contributors.byline / cmp-byline) */
 .contributors.byline {
-  margin-top: 36px;
-  padding-top: 28px;
+  margin-top: 48px;
+  padding-top: 48px;
   border-top: 1px solid var(--border-color);
 }
 
@@ -198,11 +198,5 @@
 }
 
 .contributors.byline .contributors-social {
-  margin-left: auto;
-}
-
-@media (width < 768px) {
-  .contributors.byline .contributors-social {
-    margin-left: 0;
-  }
+  display: none;
 }

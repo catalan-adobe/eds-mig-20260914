@@ -6,8 +6,8 @@
 .adventure-cards .adventure-cards-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin: 0 0 28px;
+  gap: 0;
+  margin: 18px 0;
   padding: 0;
 }
 
@@ -63,19 +63,20 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 32px 28px;
+  grid-template-columns: minmax(0, 260px);
+  gap: 32px 14px;
 }
 
 @media (width >= 768px) {
   .adventure-cards .adventure-cards-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 260px));
   }
 }
 
 @media (width >= 1025px) {
   .adventure-cards .adventure-cards-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4, 260px);
+    justify-content: start;
   }
 }
 
@@ -155,7 +156,7 @@
 }
 
 .adventure-cards .adventure-cards-description {
-  margin: 12px 0 0;
+  margin: 16px 0 0;
   color: var(--muted-color);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-s);

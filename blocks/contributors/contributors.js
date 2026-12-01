@@ -71,10 +71,6 @@ export default function decorate(block) {
   const isByline = block.classList.contains('byline');
   const rows = [...block.querySelectorAll(':scope > div')];
 
-  if (!isByline && rows.length === 3 && !block.classList.contains('cols-4')) {
-    block.classList.add('cols-3');
-  }
-
   const ul = document.createElement('ul');
   ul.className = 'contributors-list';
 
@@ -116,12 +112,13 @@ export default function decorate(block) {
       infoDiv.append(nameHeading);
     }
 
-    const paragraphs = [...textCol.querySelectorAll('p')].filter(
-      (p) => !p.querySelector('picture, img'),
-    );
-
     const socialLinks = [];
     const roleTexts = [];
+
+    // Unwrap button-wrapper links if decorateButtons ran on a single-icon paragraph
+    const paragraphs = [...textCol.querySelectorAll('p')].filter(
+      (p) => !p.querySelector('picture:not(.icon picture), img:not([data-icon-name])'),
+    );
 
     paragraphs.forEach((p) => {
       if (isSocialParagraph(p)) {
@@ -141,7 +138,10 @@ export default function decorate(block) {
     if (roleTexts.length > 0) {
       const roleP = document.createElement('p');
       roleP.className = 'contributors-role';
-      roleP.textContent = roleTexts.join(' | ');
+      const joinedRoles = roleTexts.join(' | ');
+      roleP.textContent = isByline
+        ? joinedRoles.replace(/\s*\|\s*/g, ', ')
+        : joinedRoles;
       infoDiv.append(roleP);
     }
 

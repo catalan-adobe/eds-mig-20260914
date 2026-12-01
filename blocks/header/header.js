@@ -454,12 +454,6 @@ function buildSearchTools(toolsSection) {
   form.setAttribute('action', searchAction);
   form.setAttribute('method', 'get');
 
-  const iconBtn = document.createElement('button');
-  iconBtn.type = 'submit';
-  iconBtn.className = 'header-search-submit';
-  iconBtn.setAttribute('aria-label', 'Submit search');
-  iconBtn.innerHTML = `<img src="${window.hlx.codeBasePath}/icons/search.svg" alt="" width="16" height="16">`;
-
   const input = document.createElement('input');
   input.type = 'search';
   input.name = 'q';
@@ -467,6 +461,12 @@ function buildSearchTools(toolsSection) {
   input.placeholder = 'Search';
   input.setAttribute('aria-label', 'Search');
   input.autocomplete = 'off';
+
+  const iconBtn = document.createElement('button');
+  iconBtn.type = 'submit';
+  iconBtn.className = 'header-search-submit';
+  iconBtn.setAttribute('aria-label', 'Submit search');
+  iconBtn.innerHTML = '<span class="wkndicon-search" aria-hidden="true"></span>';
 
   const existingQuery = new URLSearchParams(window.location.search).get('q');
   if (existingQuery) {
@@ -476,11 +476,23 @@ function buildSearchTools(toolsSection) {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const q = input.value.trim();
+    const isExpanded = form.classList.contains('is-open');
+    if (!q && !isExpanded && document.activeElement !== input) {
+      form.classList.add('is-open');
+      input.focus();
+      return;
+    }
     const targetUrl = new URL(searchAction, window.location.origin);
     if (q) {
       targetUrl.searchParams.set('q', q);
     }
     window.location.href = `${targetUrl.pathname}${targetUrl.search}`;
+  });
+
+  form.addEventListener('focusout', (e) => {
+    if (!form.contains(e.relatedTarget) && !input.value.trim()) {
+      form.classList.remove('is-open');
+    }
   });
 
   form.append(iconBtn, input);

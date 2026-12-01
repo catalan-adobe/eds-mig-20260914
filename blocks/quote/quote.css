@@ -52,3 +52,20 @@
   line-height: 1.5;
   text-transform: uppercase;
 }
+
+/* Inline unattributed article blockquote (inside .two-column-article-main) */
+.two-column-article-main .quote:not(:has(.quote-attribution)) {
+  margin: 18px 40px;
+  padding: 0;
+  background-color: transparent;
+}
+
+.two-column-article-main .quote:not(:has(.quote-attribution)) .quote-quotation {
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m, 18px);
+  line-height: 1.5;
+}
+
+.two-column-article-main .quote:not(:has(.quote-attribution)) .quote-quotation::after {
+  content: none;
+}

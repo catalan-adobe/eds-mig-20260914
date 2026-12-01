@@ -29,8 +29,12 @@ export default function decorate(block) {
     const imageContainer = li.querySelector('.cards-card-image');
     const bodyContainer = li.querySelector('.cards-card-body');
 
-    // Move image container before body container if authored in reverse order
-    if (imageContainer && bodyContainer && li.firstElementChild !== imageContainer) {
+    // Secure teasers place body above image; regular cards place image above body
+    if (isSecure) {
+      if (imageContainer && bodyContainer && li.firstElementChild !== bodyContainer) {
+        li.prepend(bodyContainer);
+      }
+    } else if (imageContainer && bodyContainer && li.firstElementChild !== imageContainer) {
       li.prepend(imageContainer);
     }
 

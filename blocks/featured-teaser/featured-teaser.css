@@ -1,13 +1,13 @@
 .featured-teaser {
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
   width: 100%;
-  margin: 0 0 24px;
+  margin: 0 0 42px;
 }
 
 .featured-teaser .featured-teaser-image {
   width: 100%;
-  min-height: 260px;
+  min-height: 0;
   overflow: hidden;
   background-color: var(--brand-tertiary);
 }
@@ -16,13 +16,13 @@
 .featured-teaser .featured-teaser-image > a {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
 }
 
 .featured-teaser .featured-teaser-image img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: cover;
   object-position: top center;
 }
@@ -32,28 +32,28 @@
   flex-direction: column;
   align-items: flex-start;
   width: 100%;
-  padding: 36px 28px 28px;
+  padding: 63px 36px 36px;
   background-color: var(--brand-tertiary);
   color: var(--text-color);
 }
 
 .featured-teaser .featured-teaser-pretitle {
-  margin: 0 0 8px;
+  margin: 0 0 13.5px;
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 2.5;
   color: var(--text-color);
 }
 
 .featured-teaser .featured-teaser-content h1,
 .featured-teaser .featured-teaser-content h2,
 .featured-teaser .featured-teaser-content h3 {
-  margin: 8px 0 16px;
+  margin: 18px 0;
   font-family: var(--heading-font-family);
   font-size: var(--heading-font-size-xl);
   font-weight: 400;
-  line-height: 1.3;
+  line-height: 1.5;
   color: var(--text-color);
 }
 
@@ -64,7 +64,7 @@
 }
 
 .featured-teaser .featured-teaser-content p:not(.featured-teaser-pretitle, .button-wrapper) {
-  margin: 0 0 20px;
+  margin: 0 0 18px;
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-s);
   line-height: 1.75;
@@ -93,14 +93,20 @@
   }
 
   .featured-teaser .featured-teaser-image {
-    flex: 0 0 65%;
-    max-width: 65%;
-    min-height: 420px;
+    flex: 2 1 0%;
+    max-width: none;
+    min-height: 509px;
+  }
+
+  .featured-teaser .featured-teaser-image picture,
+  .featured-teaser .featured-teaser-image > a,
+  .featured-teaser .featured-teaser-image img {
+    height: 100%;
   }
 
   .featured-teaser .featured-teaser-content {
-    flex: 1 1 35%;
-    justify-content: center;
-    padding: 56px 32px 32px;
+    flex: 1 1 0%;
+    justify-content: flex-start;
+    padding: 63px 36px 36px;
   }
 }

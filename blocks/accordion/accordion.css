@@ -22,7 +22,7 @@
   gap: 16px;
   width: 100%;
   margin: 0;
-  padding: 18px 18px 18px 24px;
+  padding: 13px 14px;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -164,7 +164,7 @@
 
 @media (width <= 767px) {
   .accordion .accordion-trigger {
-    padding: 16px 12px;
+    padding: 13px 12px;
     font-size: 15px;
   }
 

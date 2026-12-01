@@ -138,15 +138,30 @@
 }
 
 /* Secure / Members-Only variant (cmp-teaser--secure) */
+.cards.secure {
+  margin-top: 36px;
+  padding-top: 36px;
+  border-top: 1px solid var(--border-color);
+}
+
+.cards.secure > ul > li {
+  padding-top: 28px;
+}
+
+.cards.secure .cards-card-body {
+  padding-top: 0;
+  padding-bottom: 14px;
+}
+
 .cards.secure:not(.is-authenticated) > ul > li::before {
   content: '\e98f';
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 28px;
+  left: -14px;
   z-index: 2;
-  width: 68px;
-  height: 68px;
-  padding: 10px 0 0 10px;
+  width: 48px;
+  height: 48px;
+  padding: 8px 0 0 8px;
   background: linear-gradient(
     to top left,
     rgb(255 255 255 / 0%) 0%,
@@ -156,7 +171,7 @@
   );
   color: #000;
   font-family: var(--icon-font-family);
-  font-size: 22px;
+  font-size: 20px;
   font-style: normal;
   font-weight: 400;
   line-height: 1;
@@ -165,25 +180,21 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-.cards.secure:not(.is-authenticated) .cards-card-image::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: rgb(255 255 255 / 35%);
-  pointer-events: none;
-  transition: background-color 0.2s ease;
+@media (width < 768px) {
+  .cards.secure:not(.is-authenticated) > ul > li::before {
+    left: 0;
+  }
 }
 
-.cards.secure:not(.is-authenticated) > ul > li:hover .cards-card-image::after {
-  background-color: rgb(255 255 255 / 20%);
+.cards.secure:not(.is-authenticated) .cards-card-image,
+.cards.secure:not(.is-authenticated) .cards-card-body {
+  opacity: 0.65;
 }
 
-.cards.secure:not(.is-authenticated) .cards-card-body h1,
-.cards.secure:not(.is-authenticated) .cards-card-body h2,
-.cards.secure:not(.is-authenticated) .cards-card-body h3,
-.cards.secure:not(.is-authenticated) .cards-card-body h4,
-.cards.secure:not(.is-authenticated) .cards-card-body .cards-card-description {
-  opacity: 0.7;
+.cards.secure .cards-card-body .cards-card-cta a.button:any-link {
+  min-height: 35px;
+  padding: 7px 14px;
+  font-weight: 400;
 }
 
 .cards.secure:not(.is-authenticated) .cards-card-body a.button:any-link {

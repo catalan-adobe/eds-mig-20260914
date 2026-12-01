@@ -12,7 +12,7 @@
   position: relative;
   display: flow-root;
   width: 100%;
-  margin-bottom: 24px;
+  margin-bottom: 50px;
 }
 
 .hero-carousel.mini {
@@ -42,24 +42,46 @@
 
 .hero-carousel .hero-carousel-image {
   width: 100%;
-  height: 400px;
+  height: auto;
   overflow: hidden;
   background-color: var(--brand-tertiary);
+}
+
+.hero-carousel.mini .hero-carousel-image {
+  height: 400px;
 }
 
 .hero-carousel .hero-carousel-image picture,
 .hero-carousel .hero-carousel-image > a {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
 }
 
 .hero-carousel .hero-carousel-image img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: cover;
   object-position: center;
+}
+
+.hero-carousel.mini .hero-carousel-image picture,
+.hero-carousel.mini .hero-carousel-image > a,
+.hero-carousel.mini .hero-carousel-image img {
+  height: 100%;
+}
+
+@media (width >= 768px) {
+  .hero-carousel .hero-carousel-image {
+    height: 400px;
+  }
+
+  .hero-carousel .hero-carousel-image picture,
+  .hero-carousel .hero-carousel-image > a,
+  .hero-carousel .hero-carousel-image img {
+    height: 100%;
+  }
 }
 
 /* Floating / bottom-aligned white teaser card per slide */
@@ -120,8 +142,8 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  max-width: var(--max-content-width);
-  margin: 10px auto 0;
+  max-width: none;
+  margin: 6px auto 0;
   padding: 0 var(--gutter);
 }
 
@@ -212,15 +234,23 @@
   }
 }
 
+.hero-carousel.mini .hero-carousel-controls {
+  margin-top: 0;
+}
+
+.hero-carousel.mini .hero-carousel-action {
+  height: 28px;
+}
+
 @media (width >= 1165px) {
   .hero-carousel:not(.mini) .hero-carousel-image {
     height: 640px;
   }
 
   .hero-carousel:not(.mini) .hero-carousel-card {
-    max-width: var(--inner-content-width);
+    max-width: calc(var(--inner-content-width) + 56px);
     min-height: 180px;
     margin-top: -180px;
-    padding: 24px 28px 0;
+    padding: 18px 28px 0;
   }
 }

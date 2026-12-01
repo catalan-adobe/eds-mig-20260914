@@ -134,7 +134,7 @@ export default function decorate(block) {
   slidesData.forEach(({ slide }) => viewport.append(slide));
 
   const elements = [viewport];
-  if (slidesData.length <= 1) {
+  if (slidesData.length <= 1 && !isMini) {
     block.classList.add('hero-carousel-single');
     block.replaceChildren(...elements);
     return;

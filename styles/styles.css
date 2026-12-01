@@ -51,13 +51,13 @@
   --inner-content-width: 1136px;
   --gutter: 14px;
   --utility-nav-height: 25px;
-  --nav-height: 115px;
-  --header-height: 140px;
+  --nav-height: 92px;
+  --header-height: 130px;
 }
 
 @media (width >= 1025px) {
   :root {
-    --nav-height: 175px;
+    --nav-height: 169px;
     --header-height: 200px;
   }
 }
@@ -153,7 +153,7 @@ h6,
 
 h4,
 .h4 {
-  font-size: var(--heading-font-size-m);
+  font-size: 16px;
 }
 
 h5,
@@ -168,9 +168,9 @@ h6,
 
 /* yellow underline accent */
 .underline::after,
-main > .section.underline-headings .default-content-wrapper > h1::after,
+main > .section.underline-headings .default-content-wrapper > h1:not(:has(~ h2))::after,
 main > .section.underline-headings .default-content-wrapper > h2::after,
-main > .section.two-column-article-layout > .two-column-article-grid > .two-column-article-main .default-content-wrapper > h1::after,
+main > .section.two-column-article-layout > .two-column-article-grid > .two-column-article-main .default-content-wrapper > h1:not(#aloha-spirits-in-northern-norway, :has(~ h4))::after,
 main > .section.two-column-article-layout > .two-column-article-grid > .two-column-article-main .default-content-wrapper > h2::after {
   content: '';
   display: block;
@@ -183,7 +183,7 @@ main > .section.two-column-article-layout > .two-column-article-grid > .two-colu
 p {
   margin: 0 0 13.5px;
   font-size: var(--body-font-size-m);
-  line-height: 2.25;
+  line-height: 2.5;
 }
 
 dl,
@@ -438,6 +438,14 @@ main > .section:first-of-type {
   margin-top: 0;
 }
 
+main > .section:has(> .breadcrumb-wrapper) {
+  margin-bottom: 0;
+}
+
+main > .section:first-of-type:has(+ .section.full-bleed) {
+  margin-bottom: 14px;
+}
+
 main > .section > div {
   max-width: var(--max-content-width);
   margin: 0 auto;
@@ -455,17 +463,27 @@ main > .section.two-column-adventure > div {
   padding: 0;
 }
 
-main > .section.full-bleed > div:not(.default-content-wrapper) {
+main > .section.two-column-article-layout .two-column-article-main > div,
+main > .section.two-column-article-layout .two-column-article-aside > div {
+  max-width: none;
+  padding: 0;
+}
+
+main > .section.full-bleed > div:not(.default-content-wrapper, .hero-wrapper:has(> .hero.banner)) {
   max-width: none;
   padding: 0;
 }
 
 /* bottom divider sections */
+main > .section.divider-bottom {
+  margin-bottom: 0;
+}
+
 main > .section.divider-bottom::after {
   content: '';
   display: block;
   max-width: var(--inner-content-width);
-  margin: 36px auto 0;
+  margin: 64px auto;
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -495,6 +513,10 @@ main > .section.dark h6 {
   color: #f7f7f7;
 }
 
+main > .section.full-bleed > .default-content-wrapper > h2 {
+  margin-bottom: 18px;
+}
+
 main > .section.dark a:any-link:not(.button) {
   color: var(--brand-primary);
 }
@@ -522,16 +544,19 @@ main > .section.two-column-article-layout > .two-column-article-grid {
   gap: 36px;
 }
 
-main > .section.two-column-article-layout .two-column-article-main > div,
-main > .section.two-column-article-layout .two-column-article-aside > div {
-  max-width: none;
-  padding: 0;
+main > .section.two-column-article-layout .two-column-article-aside .default-content-wrapper > h5#up-next {
+  display: none;
+}
+
+main > .section.two-column-article-layout .two-column-article-aside .default-content-wrapper > h3:first-child {
+  margin-top: 44px;
 }
 
 @media (width >= 1025px) {
   main > .section.two-column-article-layout > .two-column-article-grid {
-    grid-template-columns: minmax(0, 8fr) minmax(0, 3fr);
-    column-gap: calc((100% / 12) + 28px);
+    grid-template-columns: 748px 263px;
+    justify-content: space-between;
+    column-gap: 28px;
     align-items: start;
   }
 }
@@ -539,7 +564,7 @@ main > .section.two-column-article-layout .two-column-article-aside > div {
 /* two-column adventure detail layout (3-col left rail + 9-col right tabs) */
 main > .section.two-column-adventure {
   max-width: var(--max-content-width);
-  margin: 24px auto 48px;
+  margin: 0 auto 48px;
   padding: 0 var(--gutter);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -548,8 +573,8 @@ main > .section.two-column-adventure {
 
 @media (width >= 1025px) {
   main > .section.two-column-adventure {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
-    gap: 24px 28px;
+    grid-template-columns: 263px minmax(0, 1fr);
+    gap: 18px 28px;
     align-items: start;
   }
 
@@ -642,6 +667,30 @@ main > .section.two-column-adventure {
   color: var(--text-color-inverse);
   font-size: var(--body-font-size-s);
   line-height: 1.5;
+}
+
+main > .section.two-column-article-layout .two-column-article-aside .default-content-wrapper p {
+  font-size: var(--body-font-size-s);
+  line-height: 2;
+}
+
+main > .section.contributors-container .default-content-wrapper > p:has(> em:only-child) {
+  font-size: var(--body-font-size-s);
+  line-height: 2.5;
+}
+
+main > .section.contributors-container .default-content-wrapper > p:has(> em:only-child) > em {
+  font-style: normal;
+}
+
+main > .section.two-column-article-layout:has(.accordion) .two-column-article-main .default-content-wrapper p:has(> picture) {
+  max-width: 64%;
+}
+
+@media (width >= 768px) {
+  main > .section.two-column-article-layout:has(.accordion) .two-column-article-main .default-content-wrapper p:has(> picture) {
+    max-width: 100%;
+  }
 }
 
 .wknd-modal-field {
