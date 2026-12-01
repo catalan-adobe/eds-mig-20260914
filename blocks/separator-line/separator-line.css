@@ -1,23 +1,24 @@
 .separator-line {
-  margin: 64px 0;
-}
-
-.separator-line.small {
-  margin: 18px 0;
-}
-
-.separator-line.medium {
-  margin: 36px 0;
-}
-
-.separator-line.large {
-  margin: 72px 0;
+  display: flow-root;
 }
 
 .separator-line .separator-line-hr {
-  border: 0;
-  border-top: 1px solid #ebebeb;
-  margin: 0;
+  border-style: solid;
+  border-width: 1px;
+  color: #ebebeb;
+  margin: 64px 0;
+}
+
+.separator-line.small .separator-line-hr {
+  margin: 18px 0;
+}
+
+.separator-line.medium .separator-line-hr {
+  margin: 36px 0;
+}
+
+.separator-line.large .separator-line-hr {
+  margin: 72px 0;
 }
 
 .separator-line.hidden .separator-line-hr {

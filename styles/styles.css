@@ -158,6 +158,22 @@ h6 {
   margin: 23.3px 0;
 }
 
+main .default-content-wrapper > h1,
+main .default-content-wrapper > h2,
+main .default-content-wrapper > h3,
+main .default-content-wrapper > h4,
+main .default-content-wrapper > h5,
+main .default-content-wrapper > h6 {
+  display: inline-block;
+  width: 100%;
+}
+
+main > .section.article-detail-layout > .default-content-wrapper > h1,
+main > .section.article-detail-layout > .default-content-wrapper > h3,
+main > .section.article-detail-layout > .default-content-wrapper > h4 {
+  display: block;
+}
+
 /* WKND Selective Yellow Title Underline */
 h1.title-underline::after,
 h2.title-underline::after,
@@ -256,7 +272,7 @@ main .tabs-panel ol li {
 /* Primary Buttons (authored standalone bold links) */
 p.button-wrapper {
   display: flex;
-  margin: 0 0 13.5px;
+  margin: 0;
   line-height: 1.5;
   text-align: left;
 }
@@ -303,7 +319,8 @@ main img {
 }
 
 main p:has(> picture) {
-  margin: 0;
+  display: flow-root;
+  margin: 0 0 7px;
   line-height: 0;
 }
 
@@ -312,6 +329,22 @@ main p > picture > img {
   width: 100%;
   height: auto;
   margin: 7px 0;
+}
+
+@media (width <= 767px) {
+  main > .section.faqs-layout > .default-content-wrapper p:has(> picture) {
+    width: calc((100% + 28px) * 2 / 3 - 28px);
+  }
+}
+
+@media (width <= 1024px) {
+  main > .section.faqs-layout > .faq-sidebar-wrapper {
+    padding: 0;
+  }
+}
+
+main p:has(> picture):has(+ p.image-caption) {
+  margin-bottom: 0;
 }
 
 main p.image-caption {
@@ -330,6 +363,7 @@ main p.image-caption em {
 
 /* Sections & Responsive Grid Containers */
 main > .section {
+  display: flow-root;
   margin: 0;
   padding: 0;
   clear: both;
@@ -354,15 +388,33 @@ main > .section.full-bleed > .breadcrumb-wrapper {
 
 /* Two-Column Page Layouts */
 
-/* 1. Magazine Article Detail (8-col body + 1-col offset + 3-col sidebar) */
+/* 1. Magazine Article Detail (8-col body 776px + 97px offset + 3-col sidebar 291px) */
+main > .section.article-detail-layout > .default-content-wrapper,
+main > .section.fixed:has(+ .section.full-bleed) > .default-content-wrapper {
+  padding: 0;
+}
+
+main > .section.article-detail-layout > .default-content-wrapper > p:has(> picture),
+main > .section.article-detail-layout > .default-content-wrapper > p.image-caption,
+main > .section.article-detail-layout > .default-content-wrapper > h2.title-underline {
+  padding: 0 14px;
+}
+
+main > .section.article-detail-layout > .quote-wrapper,
+main > .section.article-detail-layout > .separator-line-wrapper,
+main > .section.article-detail-layout > .byline-wrapper,
+main > .section.article-detail-layout > .article-sidebar-wrapper {
+  padding: 0 14px;
+}
+
 @media (width >= 1025px) {
   main > .section.article-detail-layout {
     max-width: var(--container-max-width);
     margin: 0 auto;
-    padding: 0 14px;
+    padding: 0;
     display: grid;
-    grid-template-columns: minmax(0, 748px) minmax(0, 263px);
-    column-gap: 125px;
+    grid-template-columns: minmax(0, 776px) minmax(0, 291px);
+    column-gap: 97px;
     align-items: start;
   }
 
@@ -371,12 +423,12 @@ main > .section.full-bleed > .breadcrumb-wrapper {
     max-width: none;
     width: 100%;
     margin: 0;
-    padding: 0;
   }
 
   main > .section.article-detail-layout > .article-sidebar-wrapper {
     grid-column: 2;
     grid-row: 1 / span 30;
+    padding: 0 14px;
   }
 }
 
@@ -387,8 +439,8 @@ main > .section.full-bleed > .breadcrumb-wrapper {
     margin: 0 auto;
     padding: 0 14px;
     display: grid;
-    grid-template-columns: minmax(0, 748px) minmax(0, 263px);
-    column-gap: 125px;
+    grid-template-columns: minmax(0, 748px) minmax(0, 277px);
+    column-gap: 111px;
     align-items: start;
   }
 
@@ -407,13 +459,26 @@ main > .section.full-bleed > .breadcrumb-wrapper {
 }
 
 /* 3. Adventure Detail Layout (12-col H1 top, then 3-col specs + 9-col tabs) */
+main > .section.adventure-detail-layout > .adventure-specs-wrapper {
+  padding: 0;
+}
+
+main > .section.adventure-detail-layout:not(:has(.adventure-specs.split-mobile)) > .default-content-wrapper,
+main > .section.adventure-detail-layout:not(:has(.adventure-specs.split-mobile)) > .tabs-wrapper {
+  padding: 0 28px;
+}
+
+main > .section.adventure-detail-layout:not(:has(.adventure-specs.split-mobile)) > .adventure-specs-wrapper {
+  padding: 0;
+}
+
 @media (width >= 1025px) {
   main > .section.adventure-detail-layout {
     max-width: var(--container-max-width);
     margin: 0 auto;
-    padding: 0 14px;
+    padding: 0;
     display: grid;
-    grid-template-columns: 291px minmax(0, 845px);
+    grid-template-columns: 291px minmax(0, 873px);
     column-gap: 0;
     align-items: start;
   }
@@ -423,7 +488,7 @@ main > .section.full-bleed > .breadcrumb-wrapper {
     max-width: none;
     width: 100%;
     margin: 0;
-    padding: 0;
+    padding: 0 14px;
   }
 
   main > .section.adventure-detail-layout > .adventure-specs-wrapper {
@@ -431,7 +496,7 @@ main > .section.full-bleed > .breadcrumb-wrapper {
     max-width: none;
     width: 100%;
     margin: 0;
-    padding: 0 14px 0 0;
+    padding: 0;
   }
 
   main > .section.adventure-detail-layout > .tabs-wrapper {
@@ -439,7 +504,13 @@ main > .section.full-bleed > .breadcrumb-wrapper {
     max-width: none;
     width: 100%;
     margin: 0;
-    padding: 0;
+    padding: 0 14px;
+  }
+}
+
+@media (width <= 320px) {
+  body {
+    padding-top: 180px;
   }
 }
 

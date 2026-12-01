@@ -39,5 +39,13 @@
 }
 
 .tabs .tabs-panel.is-active {
-  display: block;
+  display: flow-root;
+}
+
+.tabs .tabs-panel p:has(> picture) {
+  margin-bottom: 22px;
+}
+
+.tabs .tabs-panel p:has(> picture):has(+ p.image-caption) {
+  margin-bottom: 0;
 }

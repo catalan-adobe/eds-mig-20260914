@@ -20,14 +20,16 @@ header .header-utility {
   font-family: var(--body-font-family);
   font-size: 14px;
   line-height: 21px;
+  height: 25px;
   min-height: 25px;
 }
 
 header .header-utility-inner {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   width: 100%;
+  height: 25px;
   min-height: 25px;
   padding: 0 14px;
 }
@@ -36,7 +38,7 @@ header .header-utility-inner {
   header .header-utility-inner {
     max-width: 1192px;
     margin: 0 auto;
-    padding: 0 28px;
+    padding: 0 14px;
   }
 }
 
@@ -47,8 +49,17 @@ header .header-signin-buttons {
 
 @media (width >= 1201px) {
   header .header-signin-buttons {
+    flex: 0 0 83.3333%;
+    max-width: 83.3333%;
     text-align: right;
-    padding-right: 28px;
+    padding: 0 14px;
+  }
+
+  header .header-langnav-col {
+    flex: 0 0 16.6667%;
+    max-width: 16.6667%;
+    padding: 0 14px;
+    text-align: left;
   }
 }
 
@@ -108,13 +119,18 @@ header .header-langnav-toggle.open::after {
 
 @media (width <= 475px) {
   header .header-langnav-toggle:any-link {
+    display: block;
+    float: right;
     font-size: 0;
+    line-height: 0;
     height: 25px;
-    padding-top: 3px;
+    padding-top: 0;
   }
 
   header .header-langnav-toggle::after {
     font-size: 14px;
+    top: 0.35em;
+    vertical-align: top;
   }
 }
 
@@ -210,26 +226,34 @@ body.scrolly header .header-main-bar {
 @media (width >= 1025px) {
   header .header-main-bar {
     padding: 50px 0;
-    transition: padding-bottom 0.5s ease-out, padding-top 0.5s ease-out 0.25s;
   }
 
   body.scrolly header .header-main-bar {
     padding: 15px 0 5px;
+    transition: padding-bottom 0.5s ease-out, padding-top 0.5s ease-out 0.25s;
   }
 }
 
 header .header-main-inner {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  max-width: var(--container-max-width);
+  max-width: 1192px;
   margin: 0 auto;
   padding: 0 14px;
+}
+
+@media (width >= 1025px) {
+  header .header-main-inner {
+    align-items: center;
+    padding: 0 28px;
+  }
 }
 
 /* Logo */
 header .header-logo-col {
   flex: 0 0 auto;
+  padding-bottom: 7px;
 }
 
 header .header-logo-link {
@@ -244,8 +268,12 @@ header .header-logo-link img {
 }
 
 @media (width >= 1025px) {
+  header .header-logo-col {
+    padding-bottom: 7px;
+  }
+
   header .header-logo-link {
-    margin: 7px 0 7px 14px;
+    margin: 7px 0;
   }
 
   header .header-logo-link img {
@@ -300,11 +328,12 @@ header .header-desktop-nav li.is-active a:any-link {
 /* Search Button */
 header .header-search-col {
   flex: 0 0 auto;
+  margin-right: -14px;
 }
 
 @media (width >= 1025px) {
   header .header-search-col {
-    margin-right: 14px;
+    margin-right: 0;
   }
 }
 
@@ -330,7 +359,7 @@ header .header-search-btn:focus-visible {
 header .header-icon-search {
   display: block;
   float: left;
-  padding: 15px 0 0 15px;
+  padding: 18px 0 0 14px;
   font-family: var(--icon-font-family);
   font-size: 17.5px;
   line-height: 1;
@@ -426,6 +455,17 @@ body.nav-panel-visible #mobile-nav.header-mobile-drawer {
 #mobile-nav.header-mobile-drawer li a:hover,
 #mobile-nav.header-mobile-drawer li a:focus-visible {
   color: var(--brand-primary);
+}
+
+@media (width <= 320px) {
+  header .header-utility-inner,
+  header .header-main-inner {
+    margin-top: 50px;
+  }
+
+  #toggle-nav .header-icon-menu {
+    margin-top: 90px;
+  }
 }
 
 @media (width >= 1025px) {

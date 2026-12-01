@@ -35,7 +35,9 @@ export default async function decorate(block) {
       const uls = [...topSec.querySelectorAll(':scope .default-content-wrapper > ul')];
       const navRootLi = uls[0]?.querySelector(':scope > li');
       if (navRootLi) {
-        navRootLi.querySelectorAll(':scope > ul > li > a').forEach((a) => {
+        navRootLi.querySelectorAll(':scope > ul > li').forEach((subLi) => {
+          const a = subLi.querySelector(':scope > a, :scope > p > a');
+          if (!a) return;
           navItems.push({
             href: a.getAttribute('href') || '#',
             text: a.textContent.trim(),

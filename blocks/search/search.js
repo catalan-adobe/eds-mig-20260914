@@ -279,12 +279,15 @@ function scoreEntry(entry, phrase, tokens, intent) {
     score *= 1.25;
   }
 
+  // Boost richer multi-day / detailed entries slightly when base relevance ties
+  const detailRichness = Math.min(8, ((entry.itinerarySummary || '').length + (entry.bodyExcerpt || '').length) / 250);
   const typeMultipliers = {
     adventure: intent.wantsArticle && !intent.wantsAdventure ? 0.95 : 1.15,
     article: intent.wantsArticle ? 1.25 : 1.1,
     overview: 0.9,
     page: 0.9,
   };
+  score += detailRichness;
   const mult = typeMultipliers[entry.contentType] || 1;
   return score * mult;
 }
@@ -441,12 +444,12 @@ function renderSummaryDom(container, query, hits, sitePrefix) {
     return [];
   }
 
-  const topSlice = hits.slice(0, 6);
-  const adventures = topSlice.filter((item) => item.contentType === 'adventure').slice(0, 3);
-  const articles = topSlice.filter((item) => item.contentType === 'article').slice(0, 2);
+  const topSlice = hits.slice(0, 5);
+  const adventures = topSlice.filter((item) => item.contentType === 'adventure').slice(0, 2);
+  const articles = topSlice.filter((item) => item.contentType === 'article').slice(0, 1);
   const pages = topSlice
     .filter((item) => item.contentType !== 'adventure' && item.contentType !== 'article')
-    .slice(0, adventures.length === 0 && articles.length === 0 ? 3 : 1);
+    .slice(0, adventures.length === 0 && articles.length === 0 ? 2 : 0);
 
   const usedSources = [];
   const pushSource = (entry) => {
@@ -483,12 +486,6 @@ function renderSummaryDom(container, query, hits, sitePrefix) {
   }
 
   hits.slice(0, 5).forEach((hit) => pushSource(hit));
-
-  if (hits.length > 1) {
-    const closingP = document.createElement('p');
-    closingP.textContent = 'Select any source or search result below to explore full itineraries, packing lists, and trip details.';
-    container.append(closingP);
-  }
 
   return usedSources.slice(0, 5);
 }

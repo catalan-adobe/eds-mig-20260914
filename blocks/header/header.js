@@ -368,7 +368,7 @@ export default async function decorate(block) {
     if (navSec) {
       const rootLi = navSec.querySelector('ul > li');
       if (rootLi) {
-        const rootA = rootLi.querySelector(':scope > a');
+        const rootA = rootLi.querySelector(':scope > a, :scope > p > a');
         if (rootA) {
           allNavItems.push({
             level: 0,
@@ -376,7 +376,9 @@ export default async function decorate(block) {
             text: rootA.textContent.trim(),
           });
         }
-        rootLi.querySelectorAll(':scope > ul > li > a').forEach((a) => {
+        rootLi.querySelectorAll(':scope > ul > li').forEach((subLi) => {
+          const a = subLi.querySelector(':scope > a, :scope > p > a');
+          if (!a) return;
           const item = {
             level: 1,
             href: a.getAttribute('href') || '#',

@@ -67,8 +67,8 @@
 
 .byline .byline-social-button:any-link {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
+  justify-content: flex-start;
   width: 48px;
   height: 48px;
   background-color: #202020;

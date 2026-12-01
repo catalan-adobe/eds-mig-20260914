@@ -1,5 +1,13 @@
 .adventure-specs .adventure-specs-content {
-  display: block;
+  display: flow-root;
+}
+
+.adventure-specs .adventure-specs-main {
+  padding: 0 14px;
+}
+
+.adventure-specs .adventure-specs-share {
+  padding: 0 14px;
 }
 
 .adventure-specs .adventure-specs-list {
@@ -51,26 +59,13 @@
 }
 
 @media (width <= 1024px) {
-  .adventure-specs .adventure-specs-content {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-  }
-
-  .adventure-specs .adventure-specs-main {
-    flex: 0 0 75%;
-    max-width: 75%;
-  }
-
-  .adventure-specs .adventure-specs-share {
-    flex: 0 0 25%;
-    max-width: 25%;
-    padding-left: 14px;
-  }
-
   .adventure-specs .adventure-specs-list {
     display: flex;
     flex-wrap: wrap;
+  }
+
+  .adventure-specs:not(.split-mobile) .adventure-specs-list {
+    margin-top: 36px;
   }
 
   .adventure-specs .adventure-specs-item {
@@ -80,15 +75,31 @@
     width: auto;
     max-width: 100%;
   }
+
+  .adventure-specs.split-mobile .adventure-specs-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .adventure-specs.split-mobile .adventure-specs-main {
+    flex: 0 0 75%;
+    max-width: 75%;
+  }
+
+  .adventure-specs.split-mobile .adventure-specs-share {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
 }
 
 @media (width <= 767px) {
-  .adventure-specs .adventure-specs-main {
+  .adventure-specs.split-mobile .adventure-specs-main {
     flex: 0 0 58.3333%;
     max-width: 58.3333%;
   }
 
-  .adventure-specs .adventure-specs-share {
+  .adventure-specs.split-mobile .adventure-specs-share {
     flex: 0 0 41.6667%;
     max-width: 41.6667%;
   }

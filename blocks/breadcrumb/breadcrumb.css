@@ -25,6 +25,10 @@
   vertical-align: top;
 }
 
+.breadcrumb .breadcrumb-item:not(:first-child) {
+  margin-left: 3.5px;
+}
+
 .breadcrumb .breadcrumb-item:first-child {
   padding-left: 0;
 }
