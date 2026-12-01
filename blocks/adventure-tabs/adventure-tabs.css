@@ -1,0 +1,139 @@
+.adventure-tabs {
+  display: flow-root;
+  font-family: var(--body-font-family);
+}
+
+.adventure-tabs .adventure-tabs-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 24px;
+  padding: 0;
+}
+
+.adventure-tabs .adventure-tabs-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 40px;
+  max-height: 48px;
+  margin: 0;
+  padding: 8px 18px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--text-color, #202020);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-s, 14px);
+  font-weight: 400;
+  line-height: 1.4;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.adventure-tabs .adventure-tabs-tab:hover {
+  background-color: var(--brand-tertiary, #ebebeb);
+}
+
+.adventure-tabs .adventure-tabs-tab:focus-visible {
+  outline: 2px solid var(--brand-secondary, #202020);
+  outline-offset: 2px;
+}
+
+.adventure-tabs .adventure-tabs-tab.is-active,
+.adventure-tabs .adventure-tabs-tab[aria-selected='true'],
+.adventure-tabs .adventure-tabs-tab.is-active:hover,
+.adventure-tabs .adventure-tabs-tab[aria-selected='true']:hover {
+  background-color: var(--brand-secondary, #202020);
+  border-color: var(--brand-secondary, #202020);
+  color: #fff;
+}
+
+.adventure-tabs .adventure-tabs-panel {
+  display: flow-root;
+}
+
+.adventure-tabs .adventure-tabs-panel[hidden] {
+  display: none;
+}
+
+.adventure-tabs .adventure-tabs-panel:focus-visible {
+  outline: 2px solid var(--brand-primary, #ffea00);
+  outline-offset: 4px;
+}
+
+.adventure-tabs .adventure-tabs-panel > :first-child {
+  margin-top: 0;
+}
+
+.adventure-tabs .adventure-tabs-panel h2,
+.adventure-tabs .adventure-tabs-panel h3 {
+  font-family: var(--heading-font-family);
+  font-weight: 400;
+  color: var(--text-color, #202020);
+}
+
+.adventure-tabs .adventure-tabs-panel h2 strong,
+.adventure-tabs .adventure-tabs-panel h3 strong {
+  font-weight: 400;
+}
+
+.adventure-tabs .adventure-tabs-panel p {
+  margin: 0 0 16px;
+  font-size: var(--body-font-size-m, 18px);
+  line-height: 2;
+}
+
+.adventure-tabs .adventure-tabs-panel p a:any-link:not(.button) {
+  color: var(--prose-link-color, #0045ff);
+}
+
+.adventure-tabs .adventure-tabs-panel p a:hover:not(.button) {
+  text-decoration: underline;
+}
+
+.adventure-tabs .adventure-tabs-panel picture,
+.adventure-tabs .adventure-tabs-panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.adventure-tabs .adventure-tabs-panel p:has(> picture),
+.adventure-tabs .adventure-tabs-panel p:has(> img) {
+  margin: 20px 0;
+  line-height: 0;
+}
+
+.adventure-tabs .adventure-tabs-panel ul {
+  list-style: none;
+  margin: 16px 0;
+  padding-inline-start: 0;
+}
+
+.adventure-tabs .adventure-tabs-panel ul > li {
+  position: relative;
+  padding-left: 18px;
+  line-height: 2;
+}
+
+.adventure-tabs .adventure-tabs-panel ul > li::before {
+  content: '\ea1c';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  font-family: var(--icon-font-family, wknd-icon-font);
+  font-size: 0.55em;
+  line-height: 1;
+  color: var(--text-color, #202020);
+}
+
+.adventure-tabs .adventure-tabs-panel ol {
+  margin: 16px 0;
+  padding-inline-start: 1.5em;
+}
+
+.adventure-tabs .adventure-tabs-panel ol > li {
+  line-height: 2;
+}

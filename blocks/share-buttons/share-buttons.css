@@ -1,0 +1,72 @@
+.share-buttons {
+  display: flow-root;
+  font-family: var(--body-font-family);
+}
+
+.share-buttons .share-buttons-heading {
+  margin: 0 0 12px;
+  color: var(--text-color, #202020);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-s, 14px);
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.share-buttons .share-buttons-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.share-buttons .share-buttons-btn,
+.share-buttons .share-buttons-btn:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--brand-secondary, #202020);
+  color: var(--text-color-inverse, #ebebeb);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.share-buttons .share-buttons-btn:hover,
+.share-buttons .share-buttons-btn:focus-visible,
+.share-buttons .share-buttons-btn.is-copied {
+  background-color: var(--brand-primary, #ffea00);
+  color: var(--brand-secondary, #202020);
+  text-decoration: none;
+}
+
+.share-buttons .share-buttons-btn:focus-visible {
+  outline: 2px solid var(--brand-secondary, #202020);
+  outline-offset: 2px;
+}
+
+.share-buttons .share-buttons-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.share-buttons .share-buttons-status {
+  display: block;
+  min-height: 18px;
+  margin-top: 6px;
+  color: var(--muted-color, #696969);
+  font-size: var(--body-font-size-xs, 12px);
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.share-buttons .share-buttons-status:empty {
+  display: none;
+}
