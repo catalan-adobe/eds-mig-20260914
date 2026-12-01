@@ -1,0 +1,70 @@
+.accordion .accordion-header {
+  margin: 0;
+}
+
+.accordion .accordion-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+  padding: 13.33px;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid #ebebeb;
+  text-align: left;
+  cursor: pointer;
+}
+
+.accordion .accordion-button[aria-expanded='true'] {
+  border-bottom: 0;
+  border-bottom-color: transparent;
+}
+
+.accordion .accordion-button:focus-visible {
+  outline: 2px solid #202020;
+  outline-offset: -2px;
+}
+
+.accordion .accordion-title {
+  padding-left: 8px;
+  color: #202020;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.accordion .accordion-icon {
+  flex-shrink: 0;
+  color: #202020;
+  font-family: var(--icon-font-family);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.accordion .accordion-icon::before {
+  content: '\e911';
+}
+
+.accordion .accordion-button[aria-expanded='true'] .accordion-icon::before {
+  content: '\e910';
+}
+
+.accordion .accordion-panel {
+  padding: 7px 0 0 7px;
+  font-size: 14px;
+}
+
+.accordion .accordion-panel[hidden] {
+  display: none;
+}
+
+.accordion .accordion-panel p {
+  margin: 0 0 13.5px;
+  font-size: 14px;
+  line-height: 1.75;
+  text-align: justify;
+}

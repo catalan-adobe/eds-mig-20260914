@@ -1,0 +1,105 @@
+.contributors .contributors-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 28px;
+}
+
+@media (width >= 768px) and (width <= 1024px) {
+  .contributors .contributors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1025px) {
+  .contributors .contributors-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.contributors .contributors-card {
+  padding: 9px 0 18px;
+  text-align: center;
+}
+
+.contributors .contributors-image picture {
+  display: block;
+}
+
+.contributors .contributors-image img {
+  display: block;
+  width: 164px;
+  height: 164px;
+  margin: 7px auto;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.contributors .contributors-card h3 {
+  margin: 0 0 6px;
+  color: #202020;
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.contributors .contributors-card h5 {
+  margin: 0 0 3.5px;
+  color: #202020;
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.contributors .contributors-social {
+  display: flex;
+  justify-content: center;
+  padding-top: 18px;
+}
+
+.contributors .contributors-social-button:any-link {
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  background-color: #202020;
+  color: #ebebeb;
+  text-decoration: none;
+}
+
+.contributors .contributors-social-button:hover {
+  color: #ebebeb;
+  text-decoration: none;
+}
+
+.contributors .contributors-social-icon {
+  padding-top: 18px;
+  padding-left: 14px;
+  color: #ebebeb;
+  font-family: var(--icon-font-family);
+  font-size: 17.5px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.contributors .contributors-social-icon-facebook::before {
+  content: '\e902';
+}
+
+.contributors .contributors-social-icon-twitter::before {
+  content: '\e901';
+}
+
+.contributors .contributors-social-icon-instagram::before {
+  content: '\e903';
+}
+
+.contributors .contributors-social-text {
+  display: none;
+}
