@@ -1,0 +1,25 @@
+.separator-line {
+  margin: 64px 0;
+}
+
+.separator-line.small {
+  margin: 18px 0;
+}
+
+.separator-line.medium {
+  margin: 36px 0;
+}
+
+.separator-line.large {
+  margin: 72px 0;
+}
+
+.separator-line .separator-line-hr {
+  border: 0;
+  border-top: 1px solid #ebebeb;
+  margin: 0;
+}
+
+.separator-line.hidden .separator-line-hr {
+  border: 0;
+}
