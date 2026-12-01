@@ -1,0 +1,49 @@
+.adventure-details {
+  display: flow-root;
+  font-family: var(--body-font-family);
+}
+
+.adventure-details .adventure-details-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 20px 28px;
+  margin: 0;
+  padding: 0;
+}
+
+.adventure-details .adventure-details-item {
+  border-left: 5px solid var(--brand-tertiary, #ebebeb);
+  padding: 12px 16px;
+  min-height: 84px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-transform: uppercase;
+}
+
+.adventure-details .adventure-details-label {
+  margin: 0;
+  color: var(--muted-color, #696969);
+  font-size: var(--body-font-size-xs, 12px);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.adventure-details .adventure-details-value {
+  margin: 6px 0 0;
+  color: var(--text-color, #202020);
+  font-size: var(--body-font-size-s, 14px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.adventure-details .adventure-details-value a:any-link {
+  color: inherit;
+}
+
+@media (width >= 1025px) {
+  .adventure-details .adventure-details-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
