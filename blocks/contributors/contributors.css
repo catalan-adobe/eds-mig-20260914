@@ -1,0 +1,208 @@
+.contributors {
+  display: flow-root;
+}
+
+/* Default contributor profile grid (4-col / 3-col responsive) */
+.contributors .contributors-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px 28px;
+}
+
+@media (width >= 768px) {
+  .contributors:not(.byline) .contributors-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1025px) {
+  .contributors:not(.byline) .contributors-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .contributors.cols-3:not(.byline) .contributors-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.contributors:not(.byline) .contributors-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 8px 0 16px;
+  min-width: 0;
+}
+
+/* Circular 164px avatar portrait */
+.contributors:not(.byline) .contributors-avatar {
+  width: 164px;
+  height: 164px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: var(--brand-tertiary);
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.contributors .contributors-avatar picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.contributors .contributors-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.contributors:not(.byline) .contributors-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+/* Asar serif contributor name */
+.contributors .contributors-name {
+  margin: 0 0 6px;
+  color: var(--text-color);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-l);
+  font-weight: 400;
+  line-height: 1.3;
+  text-transform: none;
+}
+
+/* Uppercase role / occupation subtitle */
+.contributors:not(.byline) .contributors-role {
+  margin: 0;
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: var(--heading-font-size-s);
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* Dark social icon buttons bar (#202020) */
+.contributors .contributors-social {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  background-color: var(--brand-secondary);
+}
+
+.contributors:not(.byline) .contributors-social {
+  margin-top: 18px;
+}
+
+.contributors .contributors-social-btn:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background-color: var(--brand-secondary);
+  color: var(--text-color-inverse);
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.contributors .contributors-social-btn:hover,
+.contributors .contributors-social-btn:focus-visible {
+  background-color: var(--brand-primary);
+  color: var(--brand-secondary);
+  text-decoration: none;
+}
+
+.contributors .contributors-social-glyph {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.contributors .contributors-social-btn .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.contributors .contributors-social-btn .icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: invert(1);
+}
+
+.contributors .contributors-social-btn:hover .icon img,
+.contributors .contributors-social-btn:focus-visible .icon img {
+  filter: none;
+}
+
+/* Compact horizontal author byline variant (.contributors.byline / cmp-byline) */
+.contributors.byline {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border-color);
+}
+
+.contributors.byline .contributors-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contributors.byline .contributors-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  padding: 0;
+  text-align: left;
+}
+
+.contributors.byline .contributors-avatar {
+  width: 60px;
+  height: 60px;
+  margin: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: var(--brand-tertiary);
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.contributors.byline .contributors-info {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.contributors.byline .contributors-name {
+  margin: 0 0 4px;
+}
+
+.contributors.byline .contributors-role {
+  margin: 0;
+  color: var(--muted-color);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-xs);
+  font-weight: 400;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.contributors.byline .contributors-social {
+  margin-left: auto;
+}
+
+@media (width < 768px) {
+  .contributors.byline .contributors-social {
+    margin-left: 0;
+  }
+}

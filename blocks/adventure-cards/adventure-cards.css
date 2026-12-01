@@ -1,0 +1,168 @@
+.adventure-cards {
+  display: flow-root;
+}
+
+/* Filter category tabs (matching WKND .cmp-tabs) */
+.adventure-cards .adventure-cards-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 28px;
+  padding: 0;
+}
+
+.adventure-cards .adventure-cards-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 40px;
+  max-height: 48px;
+  margin: 0;
+  padding: 8px 16px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-s);
+  font-weight: 400;
+  line-height: 1.4;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.adventure-cards .adventure-cards-tab:hover {
+  background-color: var(--brand-tertiary);
+}
+
+.adventure-cards .adventure-cards-tab:focus-visible {
+  outline: 2px solid var(--brand-secondary);
+  outline-offset: 2px;
+}
+
+.adventure-cards .adventure-cards-tab.is-active {
+  background-color: var(--brand-secondary);
+  color: #fff;
+}
+
+.adventure-cards .adventure-cards-tab.is-active:hover {
+  background-color: var(--brand-secondary);
+  color: #fff;
+}
+
+.adventure-cards .adventure-cards-panel {
+  display: flow-root;
+}
+
+/* 4-column desktop / 2-column tablet / 1-column mobile Adventure card grid */
+.adventure-cards .adventure-cards-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px 28px;
+}
+
+@media (width >= 768px) {
+  .adventure-cards .adventure-cards-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1025px) {
+  .adventure-cards .adventure-cards-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.adventure-cards .adventure-cards-item {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.adventure-cards .adventure-cards-item[hidden] {
+  display: none;
+}
+
+.adventure-cards .adventure-cards-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+
+.adventure-cards .adventure-cards-image-link:any-link {
+  display: block;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.adventure-cards .adventure-cards-image {
+  overflow: hidden;
+  background-color: var(--brand-tertiary);
+  line-height: 0;
+}
+
+.adventure-cards .adventure-cards-image picture {
+  display: block;
+}
+
+.adventure-cards .adventure-cards-image img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.25s ease;
+}
+
+.adventure-cards .adventure-cards-body {
+  display: flow-root;
+  padding-top: 14px;
+  min-width: 0;
+}
+
+.adventure-cards .adventure-cards-title {
+  margin: 0;
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  font-weight: 600;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.adventure-cards .adventure-cards-title a:any-link {
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.adventure-cards .adventure-cards-card:hover .adventure-cards-image img,
+.adventure-cards .adventure-cards-card:focus-within .adventure-cards-image img {
+  transform: scale(1.03);
+}
+
+.adventure-cards .adventure-cards-title a:hover,
+.adventure-cards .adventure-cards-title a:focus-visible,
+.adventure-cards .adventure-cards-card:hover .adventure-cards-title a {
+  text-decoration: underline;
+}
+
+.adventure-cards .adventure-cards-description {
+  margin: 12px 0 0;
+  color: var(--muted-color);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-s);
+  font-weight: 400;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

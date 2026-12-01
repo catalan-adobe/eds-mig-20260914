@@ -1,0 +1,164 @@
+.article-cards {
+  display: flow-root;
+}
+
+/* 4-column desktop / 2-column tablet / 1-column mobile Magazine card grid */
+.article-cards .article-cards-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px 28px;
+}
+
+@media (width >= 768px) {
+  .article-cards .article-cards-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1025px) {
+  .article-cards .article-cards-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.article-cards .article-cards-item {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.article-cards .article-cards-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+
+.article-cards .article-cards-image-link:any-link {
+  display: block;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.article-cards .article-cards-image {
+  overflow: hidden;
+  background-color: var(--brand-tertiary);
+  line-height: 0;
+}
+
+.article-cards .article-cards-image picture {
+  display: block;
+}
+
+.article-cards .article-cards-image img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.article-cards .article-cards-body {
+  display: flow-root;
+  padding-top: 14px;
+  min-width: 0;
+}
+
+.article-cards .article-cards-title {
+  margin: 0;
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  font-weight: 600;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.article-cards .article-cards-title a:any-link {
+  color: var(--text-color);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.article-cards .article-cards-card:hover .article-cards-image img,
+.article-cards .article-cards-card:focus-within .article-cards-image img {
+  transform: scale(1.03);
+}
+
+.article-cards .article-cards-title a:hover,
+.article-cards .article-cards-title a:focus-visible,
+.article-cards .article-cards-card:hover .article-cards-title a {
+  text-decoration: underline;
+}
+
+.article-cards .article-cards-description {
+  margin: 12px 0 0;
+  color: var(--muted-color);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-s);
+  font-weight: 400;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Up Next vertical sidebar list variant (.article-cards.up-next / cmp-list--upnext) */
+.article-cards.up-next .article-cards-upnext-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.article-cards.up-next .article-cards-upnext-item {
+  margin: 0;
+  padding: 0;
+}
+
+.article-cards.up-next .article-cards-upnext-link:any-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-height: 100px;
+  padding: 12px 14px;
+  border-left: 5px solid var(--brand-tertiary);
+  background-color: transparent;
+  color: var(--text-color);
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.article-cards.up-next .article-cards-upnext-link:hover,
+.article-cards.up-next .article-cards-upnext-link:focus-visible {
+  border-left-color: var(--brand-secondary);
+  background-color: var(--brand-primary);
+  text-decoration: none;
+}
+
+.article-cards.up-next .article-cards-upnext-title {
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-s);
+  font-weight: 400;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.article-cards.up-next .article-cards-upnext-date {
+  color: var(--muted-color);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-xs);
+  font-weight: 400;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
