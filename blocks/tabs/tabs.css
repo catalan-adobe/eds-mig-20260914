@@ -1,0 +1,43 @@
+.tabs .tabs-list {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding-left: 0;
+  margin: 18px 0;
+}
+
+.tabs .tabs-tab {
+  border-bottom: 1px solid transparent;
+  box-sizing: border-box;
+  color: #202020;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 21px;
+  max-height: 48px;
+  min-width: 48px;
+  padding: 8px 16px;
+  text-transform: uppercase;
+}
+
+.tabs .tabs-tab:focus {
+  outline: none;
+}
+
+.tabs .tabs-tab:focus-visible {
+  outline: 2px solid #202020;
+  outline-offset: 2px;
+}
+
+.tabs .tabs-tab.is-active {
+  background-color: #202020;
+  border-bottom-color: transparent;
+  color: #fff;
+}
+
+.tabs .tabs-panel {
+  display: none;
+}
+
+.tabs .tabs-panel.is-active {
+  display: block;
+}
