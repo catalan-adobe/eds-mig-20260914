@@ -5,6 +5,7 @@ import {
   decorateSections,
   decorateBlocks,
   decorateTemplateAndTheme,
+  getMetadata,
   waitForFirstImage,
   loadSection,
   loadSections,
@@ -14,7 +15,7 @@ import {
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
   const innerTT = window.trustedTypes.createPolicy('tt-inner', {
-    createHTML: (s) => s, // avoid stack overflow
+    createHTML: (s) => s,
   });
 
   window.trustedTypes.createPolicy('default', {
@@ -38,15 +39,67 @@ if (window.trustedTypes && window.trustedTypes.createPolicy) {
 }
 
 /**
- * load fonts.css and set a session storage flag
+ * Resolves the site base prefix (for example `/wknd-site-gc-v2` or empty string).
+ * @returns {string} Site prefix without trailing slash
  */
-async function loadFonts() {
-  await loadCSS(`${window.hlx.codeBasePath}/styles/fonts.css`);
+export function getSitePrefix() {
+  const m = window.location.pathname.match(/^\/(wknd-site-[a-z0-9-]+)(?:\/|$)/i);
+  return m ? `/${m[1]}` : '';
+}
+
+/**
+ * Syncs auth state from sessionStorage onto body (`anonymous` vs signed-in).
+ */
+export function syncAuthState() {
+  let user = '';
   try {
-    if (!window.location.hostname.includes('localhost')) sessionStorage.setItem('fonts-loaded', 'true');
-  } catch (e) {
-    // do nothing
+    user = sessionStorage.getItem('wknd-user') || '';
+  } catch {
+    user = '';
   }
+  if (user) {
+    document.body.classList.remove('anonymous');
+  } else {
+    document.body.classList.add('anonymous');
+  }
+  return user;
+}
+
+/**
+ * Unwraps `<u>` inside headings into `.title-underline` so WKND yellow underline CSS applies.
+ * @param {Element} container Root element to process
+ */
+export function decorateUnderlinedHeadings(container) {
+  container.querySelectorAll('h1, h2, h3').forEach((h) => {
+    if (h.children.length === 1 && h.firstElementChild.tagName === 'U') {
+      const u = h.firstElementChild;
+      if (u.textContent.trim() === h.textContent.trim()) {
+        h.classList.add('title-underline');
+        u.replaceWith(...u.childNodes);
+      }
+    }
+  });
+}
+
+/**
+ * Marks standalone italic paragraphs immediately following a picture paragraph as `.image-caption`.
+ * @param {Element} container Root element to process
+ */
+export function decorateImageCaptions(container) {
+  container.querySelectorAll('p > picture').forEach((pic) => {
+    const picP = pic.parentElement;
+    const next = picP.nextElementSibling;
+    if (
+      next
+      && next.tagName === 'P'
+      && next.children.length === 1
+      && next.firstElementChild.tagName === 'EM'
+      && next.firstElementChild.children.length === 0
+      && next.textContent.trim() === next.firstElementChild.textContent.trim()
+    ) {
+      next.classList.add('image-caption');
+    }
+  });
 }
 
 /**
@@ -79,7 +132,6 @@ function buildWidgetAutoBlocks(main) {
  */
 function buildAutoBlocks(main) {
   try {
-    // auto load `*/fragments/*` references
     const fragments = [...main.querySelectorAll('a[href*="/fragments/"]')].filter((f) => !f.closest('.fragment'));
     if (fragments.length > 0) {
       // eslint-disable-next-line import/no-cycle
@@ -104,31 +156,28 @@ function buildAutoBlocks(main) {
 }
 
 /**
- * Decorates formatted links to style them as buttons.
- * @param {HTMLElement} main The main container element
+ * Decorates formatted links in default content to style them as buttons.
+ * @param {Element} main The main container element
  */
 function decorateButtons(main) {
-  main.querySelectorAll('p a[href]').forEach((a) => {
+  main.querySelectorAll('.default-content-wrapper p a[href]').forEach((a) => {
     a.title = a.title || a.textContent;
     const p = a.closest('p');
     const text = a.textContent.trim();
 
-    // quick structural checks
     if (a.querySelector('img') || p.textContent.trim() !== text) return;
 
-    // skip URL display links
     try {
       if (new URL(a.href).href === new URL(text, window.location).href) return;
     } catch { /* continue */ }
 
-    // require authored formatting for buttonization
     const strong = a.closest('strong');
     const em = a.closest('em');
     if (!strong && !em) return;
 
     p.className = 'button-wrapper';
     a.className = 'button';
-    if (strong && em) { // high-impact call-to-action
+    if (strong && em) {
       a.classList.add('accent');
       const outer = strong.contains(em) ? strong : em;
       outer.replaceWith(a);
@@ -146,8 +195,9 @@ function decorateButtons(main) {
  * Decorates the main element.
  * @param {Element} main The main element
  */
-// eslint-disable-next-line import/prefer-default-export
 export function decorateMain(main) {
+  decorateUnderlinedHeadings(main);
+  decorateImageCaptions(main);
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
@@ -156,32 +206,42 @@ export function decorateMain(main) {
 }
 
 /**
+ * Attaches passive scroll listener for `body.scrolly` sticky header shrink.
+ */
+function initScrollShrink() {
+  const update = () => {
+    if (window.scrollY > 15) {
+      document.body.classList.add('scrolly');
+    } else {
+      document.body.classList.remove('scrolly');
+    }
+  };
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+}
+
+/**
  * Loads everything needed to get to LCP.
- * @param {Element} doc The container element
+ * @param {Document} doc The container document
  */
 async function loadEager(doc) {
-  document.documentElement.lang = 'en';
+  const langMeta = getMetadata('lang');
+  document.documentElement.lang = langMeta || 'en-US';
   decorateTemplateAndTheme();
+  syncAuthState();
+  initScrollShrink();
+
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
   }
-
-  try {
-    /* if desktop (proxy for fast connection) or fonts already loaded, load fonts.css */
-    if (window.innerWidth >= 900 || sessionStorage.getItem('fonts-loaded')) {
-      loadFonts();
-    }
-  } catch (e) {
-    // do nothing
-  }
 }
 
 /**
- * Loads everything that doesn't need to be delayed.
- * @param {Element} doc The container element
+ * Loads everything that does not need to be delayed.
+ * @param {Document} doc The container document
  */
 async function loadLazy(doc) {
   loadHeader(doc.querySelector('body > header'));
@@ -196,16 +256,13 @@ async function loadLazy(doc) {
   loadFooter(doc.querySelector('body > footer'));
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
-  loadFonts();
 }
 
 /**
- * Loads everything that happens a lot later,
- * without impacting the user experience.
+ * Loads everything that happens later without impacting user experience.
  */
 function loadDelayed() {
   import('./consent-check.js');
-  // load anything that can be postponed to the latest here
 }
 
 async function loadPage() {

@@ -1,20 +1,194 @@
+/* WKND Dark Footer */
+
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  display: block;
+  width: 100%;
+  margin-top: 48px;
+  padding: 16px 0 24px;
+  background-color: #202020;
+  color: #ebebeb;
+  transition: transform 0.5s ease;
 }
 
-footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+footer .footer-inner {
+  width: 100%;
+  padding: 0 14px;
+  color: #f7f7f7;
 }
 
-footer .footer p {
-  margin: 0;
-}
-
-@media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+@media (width >= 1025px) {
+  footer .footer-inner {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0;
   }
 }
+
+footer .footer-top-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* Legal links placed before higher-specificity nav links */
+footer .footer-legal a:any-link {
+  color: #f7f7f7;
+  text-decoration: underline;
+}
+
+/* Logo: 4/12 mobile & tablet, 2/12 desktop */
+footer .footer-logo-col {
+  width: 33.3333%;
+  padding: 0 14px;
+}
+
+footer .footer-logo-col img {
+  display: block;
+  max-width: 128px;
+  width: 100%;
+  height: auto;
+  margin: 7px 0;
+}
+
+/* Nav: 8/12 mobile & tablet, 6/12 desktop */
+footer .footer-nav-col {
+  width: 66.6667%;
+  padding: 0 14px;
+}
+
+footer .footer-nav-col nav {
+  padding-top: 10px;
+}
+
+footer .footer-nav-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+footer .footer-nav-col li a:any-link {
+  display: inline-block;
+  padding: 15px 17px;
+  color: #ebebeb;
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+footer .footer-nav-col li a:hover,
+footer .footer-nav-col li a:focus-visible,
+footer .footer-nav-col li.is-active a:any-link {
+  color: #f7f7f7;
+  text-decoration: underline;
+}
+
+/* Follow Us: 12/12 mobile & tablet, 2/12 desktop */
+footer .footer-follow-col {
+  width: 100%;
+  padding: 0 14px;
+  text-align: left;
+}
+
+footer .footer-follow-col h4 {
+  color: #ebebeb;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 21.28px 0;
+  text-transform: uppercase;
+}
+
+/* Social Icon Buttons: 12/12 mobile & tablet, 2/12 desktop */
+footer .footer-social-col {
+  width: 100%;
+  padding: 0 14px;
+}
+
+footer .footer-social-buttons {
+  display: flex;
+}
+
+footer .footer-social-btn:any-link {
+  display: block;
+  width: 48px;
+  height: 48px;
+  background-color: #ebebeb;
+  color: #202020;
+  text-decoration: none;
+}
+
+footer .footer-icon {
+  display: block;
+  padding: 15px 0 0 14px;
+  font-family: var(--icon-font-family);
+  font-size: 17.5px;
+  line-height: 1;
+  color: #202020;
+}
+
+footer .footer-icon-facebook::before {
+  content: '\e902';
+}
+
+footer .footer-icon-twitter::before {
+  content: '\e901';
+}
+
+footer .footer-icon-instagram::before {
+  content: '\e903';
+}
+
+@media (width >= 1025px) {
+  footer .footer-logo-col {
+    width: 16.6667%;
+  }
+
+  footer .footer-nav-col {
+    width: 50%;
+  }
+
+  footer .footer-nav-col nav {
+    padding-top: 15px;
+  }
+
+  footer .footer-nav-col ul {
+    flex-flow: row wrap;
+  }
+
+  footer .footer-follow-col {
+    width: 16.6667%;
+    text-align: right;
+  }
+
+  footer .footer-social-col {
+    width: 16.6667%;
+    padding: 0 14px;
+  }
+}
+
+/* Hidden small spacer (18px top + bottom = 36px) */
+footer .footer-spacer {
+  width: 100%;
+  height: 36px;
+}
+
+/* Legal Paragraphs */
+footer .footer-legal {
+  width: 100%;
+  padding: 0 14px;
+}
+
+footer .footer-legal p {
+  color: #f7f7f7;
+  font-size: 12px;
+  line-height: 1.25;
+  margin: 0 0 13.5px;
+  text-align: justify;
+}
+
+
