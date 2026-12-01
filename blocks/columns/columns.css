@@ -1,33 +1,83 @@
+.columns {
+  display: flow-root;
+  width: 100%;
+  margin: 24px 0;
+}
+
 .columns > div {
   display: flex;
   flex-direction: column;
+  gap: 28px;
 }
 
-.columns img {
-  width: 100%;
+.columns > div + div {
+  margin-top: 28px;
 }
 
 .columns > div > div {
+  display: flow-root;
   order: 1;
+  min-width: 0;
 }
 
 .columns > div > .columns-img-col {
   order: 0;
 }
 
-.columns > div > .columns-img-col img {
+.columns img {
   display: block;
+  width: 100%;
+  height: auto;
 }
 
-@media (width >= 900px) {
+.columns h1,
+.columns h2,
+.columns h3,
+.columns h4,
+.columns h5,
+.columns h6 {
+  margin-top: 0;
+}
+
+.columns p {
+  font-size: var(--body-font-size-m);
+  line-height: 1.75;
+  text-align: left;
+}
+
+.columns p:last-child {
+  margin-bottom: 0;
+}
+
+.columns > div > div > a:any-link:not(.button) {
+  color: var(--prose-link-color);
+}
+
+.columns > div > div > a:hover:not(.button) {
+  text-decoration: underline;
+}
+
+.columns > div > div > p > a:any-link:not(.button) {
+  color: var(--prose-link-color);
+}
+
+.columns > div > div > p > a:hover:not(.button) {
+  text-decoration: underline;
+}
+
+@media (width >= 768px) {
   .columns > div {
-    align-items: center;
-    flex-direction: unset;
-    gap: 24px;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 28px;
   }
 
   .columns > div > div {
-    flex: 1;
+    flex: 1 1 0;
     order: unset;
+  }
+
+  .columns.align-center > div {
+    align-items: center;
   }
 }
